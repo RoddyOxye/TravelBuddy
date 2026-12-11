@@ -120,9 +120,8 @@ export default function HomeScreen() {
   };
 
   return (
-    <ScrollView
-  style={globalStyles.screen}
-  contentContainerStyle={globalStyles.screenContent}>
+    <ScrollView style={globalStyles.screen} 
+    contentContainerStyle={globalStyles.screenContent}>
     <View style={globalStyles.section}>
       <Text style={globalStyles.sectionTitle}>
         {greeting.title}
