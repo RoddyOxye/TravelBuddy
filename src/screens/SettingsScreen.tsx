@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -11,6 +10,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { styles } from '../styles/SettingsScreenStyles';
+import { useTheme } from '../context/ThemeContext';
 
 type SettingsScreenProps = {
   onOpenWelcome: () => void;
@@ -19,14 +19,12 @@ type SettingsScreenProps = {
 };
 
 type Preferences = {
-  theme: 'light' | 'dark';
   language: 'pt' | 'en';
   notifications: boolean;
   location: boolean;
 };
 
 const defaultPreferences: Preferences = {
-  theme: 'light',
   language: 'pt',
   notifications: true,
   location: true,
@@ -43,8 +41,8 @@ export default function SettingsScreen({
     useState<Preferences>(defaultPreferences);
 
   const [loaded, setLoaded] = useState(false);
-
-  const isDark = preferences.theme === 'dark';
+  const { colors, mode, setMode } = useTheme();
+  const isDark = mode === 'dark';
 
   // Carregar as preferências guardadas
   useEffect(() => {
@@ -56,7 +54,6 @@ export default function SettingsScreen({
           const parsed = JSON.parse(saved);
 
           setPreferences({
-            theme: parsed.theme === 'dark' ? 'dark' : 'light',
             language: parsed.language === 'en' ? 'en' : 'pt',
             notifications:
               typeof parsed.notifications === 'boolean'
@@ -145,16 +142,6 @@ export default function SettingsScreen({
     );
   };
 
-  // Cores para os dois temas
-  const colors = {
-    background: isDark ? '#231A17' : '#FFF9EF',
-    card: isDark ? '#382A25' : '#FFFFFF',
-    text: isDark ? '#FFF4E8' : '#382820',
-    secondary: isDark ? '#C3AEA0' : '#806D61',
-    accent: isDark ? '#FFA66A' : '#B9461B',
-    border: isDark ? '#493830' : '#EFE2D4',
-  };
-
   // Componente reutilizável para os interruptores
   const SettingToggle = ({
     icon,
@@ -168,7 +155,7 @@ export default function SettingsScreen({
     onChange: (value: boolean) => void;
   }) => (
     <View style={styles.settingRow}>
-      <Text style={styles.settingIcon}>{icon}</Text>
+      <Text style={[styles.settingIcon, { color: colors.primary }]}>{icon}</Text>
 
       <Text style={[styles.settingText, { color: colors.text }]}>
         {title}
@@ -178,10 +165,10 @@ export default function SettingsScreen({
         value={value}
         onValueChange={onChange}
         trackColor={{
-          false: '#D5C9BE',
-          true: '#E8A16F',
+          false: colors.border,
+          true: colors.primary,
         }}
-        thumbColor={value ? colors.accent : '#F6F1EA'}
+        thumbColor={value ? colors.background : colors.textSecondary}
       />
     </View>
   );
@@ -238,7 +225,7 @@ export default function SettingsScreen({
         <Text
           style={[
             styles.subtitle,
-            { color: colors.secondary },
+            { color: colors.textSecondary },
           ]}
         >
           A aventura, à tua medida.
@@ -248,7 +235,7 @@ export default function SettingsScreen({
         <Text
           style={[
             styles.sectionTitle,
-            { color: colors.accent },
+            { color: colors.primary },
           ]}
         >
           APARÊNCIA
@@ -258,13 +245,13 @@ export default function SettingsScreen({
           style={[
             styles.card,
             {
-              backgroundColor: colors.card,
+              backgroundColor: colors.surface,
               borderColor: colors.border,
             },
           ]}
         >
           <View style={styles.settingRow}>
-            <Text style={styles.settingIcon}>☾</Text>
+            <Text style={[styles.settingIcon, { color: colors.primary }]}>☾</Text>
 
             <Text
               style={[
@@ -275,17 +262,15 @@ export default function SettingsScreen({
               Tema
             </Text>
 
-            <View style={styles.themeSelector}>
+            <View style={[styles.themeSelector, { backgroundColor: colors.background }]}>
               <Pressable
                 style={[
                   styles.themeButton,
-                  !isDark && styles.themeSelected,
+                  !isDark && { backgroundColor: colors.primary },
                 ]}
-                onPress={() =>
-                  updatePreference('theme', 'light')
-                }
+                onPress={() => setMode('light')}
               >
-                <Text style={styles.themeButtonText}>
+                <Text style={[styles.themeButtonText, { color: !isDark ? colors.primaryForeground : colors.textSecondary }]}>
                   Claro
                 </Text>
               </Pressable>
@@ -293,13 +278,11 @@ export default function SettingsScreen({
               <Pressable
                 style={[
                   styles.themeButton,
-                  isDark && styles.themeSelected,
+                  isDark && { backgroundColor: colors.primary },
                 ]}
-                onPress={() =>
-                  updatePreference('theme', 'dark')
-                }
+                onPress={() => setMode('dark')}
               >
-                <Text style={styles.themeButtonText}>
+                <Text style={[styles.themeButtonText, { color: isDark ? colors.primaryForeground : colors.textSecondary }]}>
                   Escuro
                 </Text>
               </Pressable>
@@ -311,7 +294,7 @@ export default function SettingsScreen({
         <Text
           style={[
             styles.sectionTitle,
-            { color: colors.accent },
+            { color: colors.primary },
           ]}
         >
           IDIOMA
@@ -321,14 +304,14 @@ export default function SettingsScreen({
           style={[
             styles.card,
             {
-              backgroundColor: colors.card,
+              backgroundColor: colors.surface,
               borderColor: colors.border,
             },
           ]}
           onPress={changeLanguage}
         >
           <View style={styles.settingRow}>
-            <Text style={styles.settingIcon}>◎</Text>
+            <Text style={[styles.settingIcon, { color: colors.primary }]}>◎</Text>
 
             <Text
               style={[
@@ -342,7 +325,7 @@ export default function SettingsScreen({
             <Text
               style={[
                 styles.valueText,
-                { color: colors.secondary },
+                { color: colors.textSecondary },
               ]}
             >
               {preferences.language === 'pt'
@@ -357,7 +340,7 @@ export default function SettingsScreen({
         <Text
           style={[
             styles.sectionTitle,
-            { color: colors.accent },
+            { color: colors.primary },
           ]}
         >
           NA VIAGEM
@@ -367,7 +350,7 @@ export default function SettingsScreen({
           style={[
             styles.card,
             {
-              backgroundColor: colors.card,
+              backgroundColor: colors.surface,
               borderColor: colors.border,
             },
           ]}
@@ -395,7 +378,7 @@ export default function SettingsScreen({
         <Text
           style={[
             styles.sectionTitle,
-            { color: colors.accent },
+            { color: colors.primary },
           ]}
         >
           CONTA
@@ -419,7 +402,7 @@ export default function SettingsScreen({
             ♙ Alterar palavra-passe
           </Text>
 
-          <Text style={{ color: colors.secondary }}>
+          <Text style={{ color: colors.textSecondary }}>
             ›
           </Text>
         </Pressable>
@@ -431,7 +414,7 @@ export default function SettingsScreen({
           <Text
             style={[
               styles.settingText,
-              { color: colors.accent },
+              { color: colors.primary },
             ]}
           >
             ⇥ Terminar sessão
@@ -444,7 +427,7 @@ export default function SettingsScreen({
             <Text
               style={[
                 styles.sectionTitle,
-                { color: colors.accent },
+                { color: colors.primary },
               ]}
             >
               DESENVOLVIMENTO
@@ -453,14 +436,14 @@ export default function SettingsScreen({
             <Pressable
               style={[
                 styles.testButton,
-                { borderColor: colors.accent },
+                { borderColor: colors.primary },
               ]}
               onPress={onOpenWelcome}
             >
               <Text
                 style={[
                   styles.testButtonText,
-                  { color: colors.accent },
+                  { color: colors.primary },
                 ]}
               >
                 🦊 Testar página de boas-vindas
@@ -472,7 +455,7 @@ export default function SettingsScreen({
         <Text
           style={[
             styles.version,
-            { color: colors.secondary },
+            { color: colors.textSecondary },
           ]}
         >
           TravelBuddy · 0.2

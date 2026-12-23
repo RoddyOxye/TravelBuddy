@@ -72,7 +72,6 @@ export const styles = StyleSheet.create({
 
   themeSelector: {
     flexDirection: 'row',
-    backgroundColor: '#EDE1D4',
     borderRadius: 10,
     padding: 3,
   },
@@ -83,13 +82,8 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
   },
 
-  themeSelected: {
-    backgroundColor: '#F6A66D',
-  },
-
   themeButtonText: {
     fontSize: 12,
-    color: '#382820',
     fontWeight: '600',
   },
 

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import HomeScreen from './screens/HomeScreen';
 import LoadingScreen from './screens/LoadingScreen';
@@ -9,8 +8,10 @@ import {
   SafeAreaProvider,
   SafeAreaView,
 } from 'react-native-safe-area-context';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 
-export default function App() {
+function AppContent() {
+  const { colors, mode } = useTheme();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -19,18 +20,26 @@ export default function App() {
   }, []);
 
   return (
+    <SafeAreaView style={[globalStyles.screen, { backgroundColor: colors.background }]}>
+      <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
+      {loading ? (
+        <LoadingScreen />
+      ) : (
+        <>
+          <Header />
+          <HomeScreen />
+        </>
+      )}
+    </SafeAreaView>
+  );
+}
+
+export default function App() {
+  return (
     <SafeAreaProvider>
-      <SafeAreaView style={globalStyles.screen}>
-        <StatusBar style="dark" />
-        {loading ? (
-          <LoadingScreen />
-        ) : (
-          <>
-            <Header />
-            <HomeScreen />
-          </>
-        )}
-      </SafeAreaView>
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
