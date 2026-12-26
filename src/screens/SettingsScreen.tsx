@@ -4,13 +4,13 @@ import {
   Text,
   ScrollView,
   Pressable,
-  Switch,
   Alert,
   StatusBar,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { styles } from '../styles/SettingsScreenStyles';
 import { useTheme } from '../context/ThemeContext';
+import SettingToggle from '../components/SettingToggle';
 
 type SettingsScreenProps = {
   onOpenWelcome: () => void;
@@ -141,37 +141,6 @@ export default function SettingsScreen({
       ]
     );
   };
-
-  // Componente reutilizável para os interruptores
-  const SettingToggle = ({
-    icon,
-    title,
-    value,
-    onChange,
-  }: {
-    icon: string;
-    title: string;
-    value: boolean;
-    onChange: (value: boolean) => void;
-  }) => (
-    <View style={styles.settingRow}>
-      <Text style={[styles.settingIcon, { color: colors.primary }]}>{icon}</Text>
-
-      <Text style={[styles.settingText, { color: colors.text }]}>
-        {title}
-      </Text>
-
-      <Switch
-        value={value}
-        onValueChange={onChange}
-        trackColor={{
-          false: colors.border,
-          true: colors.primary,
-        }}
-        thumbColor={value ? colors.background : colors.textSecondary}
-      />
-    </View>
-  );
 
   if (!loaded) {
     return (

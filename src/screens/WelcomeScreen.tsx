@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, Image, Pressable, StyleSheet} from 'react-native';
+import {View, Text, Image, Pressable} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { styles } from '../styles/welcomeStyles';
 
@@ -43,7 +43,7 @@ export default function WelcomeSreen({ onFinish,} : WelcomeSreenProps) {
             </Pressable>
 
             <Text style = {styles.footer}>
-                O teu Próximo "vamos?" começa aqui.
+                O teu próximo “vamos?” começa aqui.
             </Text>
         </View>
     );
