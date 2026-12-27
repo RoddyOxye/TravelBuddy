@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import HomeScreen from './screens/HomeScreen';
 import LoadingScreen from './screens/LoadingScreen';
 import { globalStyles } from './styles/globalStyles';
-import Header from './components/Header';
-import {
-  SafeAreaProvider,
-  SafeAreaView,
-} from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, } from 'react-native-safe-area-context';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { NavigationContainer } from '@react-navigation/native';
+import RootNavigator from './navigation/RootNavigator';
 
 function AppContent() {
   const { colors, mode } = useTheme();
@@ -20,15 +17,14 @@ function AppContent() {
   }, []);
 
   return (
-    <SafeAreaView style={[globalStyles.screen, { backgroundColor: colors.background }]}>
+    <SafeAreaView edges={['top']} style={[globalStyles.screen, { backgroundColor: colors.background }]}>
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
       {loading ? (
         <LoadingScreen />
       ) : (
-        <>
-          <Header />
-          <HomeScreen />
-        </>
+        <NavigationContainer>
+          <RootNavigator />
+        </NavigationContainer>
       )}
     </SafeAreaView>
   );
