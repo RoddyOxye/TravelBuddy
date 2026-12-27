@@ -2,16 +2,16 @@ import React from 'react';
 import {View, Text, Image, Pressable} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { styles } from '../styles/welcomeStyles';
+import { useNavigation } from '@react-navigation/native';
+import type { RootNav } from '../navigation/types';
 
-type WelcomeSreenProps = {
-    onFinish: () => void;
-}
+export default function WelcomeScreen() {
+    const navigation = useNavigation<RootNav>();
 
-export default function WelcomeSreen({ onFinish,} : WelcomeSreenProps) {
     const handleStart = async () => {
         try {
             await AsyncStorage.setItem('hasSeenWelcome', 'true');
-            onFinish();
+            navigation.reset({ index: 0, routes: [{ name: 'Shell'}] });
         } catch (error) {
             console.error('Error saving welcome status:', error);
         }
@@ -22,7 +22,7 @@ export default function WelcomeSreen({ onFinish,} : WelcomeSreenProps) {
                 TravelBuddy
             </Text>
             <Image
-                source={require('../assets/welcome-image.png')}
+                source={require('../images/mascot-camera.png')}
                 style = {styles.mascot}
                 resizeMode = "contain"
             />
