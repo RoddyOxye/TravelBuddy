@@ -1,4 +1,5 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 export type TabParamList = {
     Explore: undefined;
@@ -13,3 +14,5 @@ export type RootStackParamList = {
     Shell: NavigatorScreenParams<TabParamList>;
     Settings: undefined;
 }
+
+export type RootNav = NativeStackNavigationProp<RootStackParamList>;

@@ -1,22 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  Pressable,
-  Alert,
-  StatusBar,
-} from 'react-native';
+import { View, Text, ScrollView, Pressable, Alert, StatusBar } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { styles } from '../styles/SettingsScreenStyles';
 import { useTheme } from '../context/ThemeContext';
 import SettingToggle from '../components/SettingToggle';
-
-type SettingsScreenProps = {
-  onOpenWelcome: () => void;
-  onBack?: () => void;
-  onLogout?: () => void;
-};
+import { useNavigation } from '@react-navigation/native';
+import type { RootNav } from '../navigation/types';
 
 type Preferences = {
   language: 'pt' | 'en';
@@ -32,16 +21,14 @@ const defaultPreferences: Preferences = {
 
 const STORAGE_KEY = 'travelbuddy_preferences';
 
-export default function SettingsScreen({
-  onOpenWelcome,
-  onBack,
-  onLogout,
-}: SettingsScreenProps) {
+export default function SettingsScreen(){
+
   const [preferences, setPreferences] =
     useState<Preferences>(defaultPreferences);
 
   const [loaded, setLoaded] = useState(false);
   const { colors, mode, setMode } = useTheme();
+  const navigation = useNavigation<RootNav>();
   const isDark = mode === 'dark';
 
   // Carregar as preferências guardadas
@@ -124,22 +111,10 @@ export default function SettingsScreen({
 
   // Terminar sessão
   const handleLogout = () => {
-    if (!onLogout) {
-      Alert.alert(
-        'Em desenvolvimento',
-        'A funcionalidade de terminar sessão será integrada com o Supabase.'
-      );
-      return;
-    }
-
     Alert.alert(
-      'Terminar sessão',
-      'Tens a certeza de que queres sair?',
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        { text: 'Sair', onPress: onLogout },
-      ]
-    );
+      'Em desenvolvimento',
+      'A funcionalidade de terminar sessão será integrada com o Supabase.'
+    )
   };
 
   if (!loaded) {
@@ -170,14 +145,14 @@ export default function SettingsScreen({
       >
         {/* CABEÇALHO */}
         <View style={styles.header}>
-          <Pressable onPress={onBack} disabled={!onBack}>
+          <Pressable onPress={() => navigation.goBack()}>
             <Text
               style={[
                 styles.backButton,
                 { color: colors.text },
               ]}
             >
-              {onBack ? '‹' : ''}
+              {'‹'}
             </Text>
           </Pressable>
 
@@ -407,7 +382,7 @@ export default function SettingsScreen({
                 styles.testButton,
                 { borderColor: colors.primary },
               ]}
-              onPress={onOpenWelcome}
+              onPress={() => navigation.navigate('Welcome')}
             >
               <Text
                 style={[
