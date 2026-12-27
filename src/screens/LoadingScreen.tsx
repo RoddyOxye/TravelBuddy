@@ -1,9 +1,10 @@
 import { View } from 'react-native';
 import { Image } from 'expo-image';
-import { globalStyles } from '../styles/globalStyles';
+import { useGlobalStyles } from '../hooks/useGlobalStyles';
 
 // Splash Screen
 export default function LoadingScreen() {
+  const globalStyles = useGlobalStyles();
   return (
     <View
       style={[

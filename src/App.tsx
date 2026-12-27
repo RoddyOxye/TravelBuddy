@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import LoadingScreen from './screens/LoadingScreen';
-import { globalStyles } from './styles/globalStyles';
+import { useGlobalStyles } from './hooks/useGlobalStyles';
 import { SafeAreaProvider, SafeAreaView, } from 'react-native-safe-area-context';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import RootNavigator from './navigation/RootNavigator';
 
 function AppContent() {
-  const { colors, mode } = useTheme();
+  const { mode, colors } = useTheme();
+  const globalStyles = useGlobalStyles();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -16,13 +17,26 @@ function AppContent() {
     return () => clearTimeout(timer);
   }, []);
 
+  const baseTheme = mode === 'dark' ? DarkTheme : DefaultTheme;
+  const navigationTheme = {
+    ...baseTheme,
+    colors: {
+      ...baseTheme.colors,
+      primary: colors.primary,
+      background: colors.background,
+      card: colors.surface,
+      text: colors.text,
+      border: colors.border,
+    },
+  };
+
   return (
-    <SafeAreaView edges={['top']} style={[globalStyles.screen, { backgroundColor: colors.background }]}>
+    <SafeAreaView edges={['top']} style={globalStyles.screen}>
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
       {loading ? (
         <LoadingScreen />
       ) : (
-        <NavigationContainer>
+        <NavigationContainer theme={navigationTheme}>
           <RootNavigator />
         </NavigationContainer>
       )}

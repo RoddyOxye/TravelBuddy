@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { colors } from '../theme/colors';
+import type { ThemeColors } from '../theme/colors';
 
-export const globalStyles = StyleSheet.create({
+export const createGlobalStyles = (colors: ThemeColors) => StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: colors.background,
@@ -71,7 +71,7 @@ export const globalStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  secondcaryButtonText: {
+  secondaryButtonText: {
     color: colors.primary,
     fontSize: 16,
     fontWeight: '700',

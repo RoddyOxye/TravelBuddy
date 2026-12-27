@@ -1,17 +1,8 @@
 import { getGreeting } from '../utils/getGreeting';
-import { globalStyles } from '../styles/globalStyles';
-import { colors } from '../theme/colors';
+import { useGlobalStyles } from '../hooks/useGlobalStyles';
+import { useTheme } from '../context/ThemeContext';
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  FlatList,
-  ScrollView,
-  Alert,
-  Image,
-} from "react-native";
+import { View, Text, TextInput, TouchableOpacity, FlatList, ScrollView, Alert, Image } from "react-native";
 
 interface Destination {
   id: string;
@@ -88,7 +79,8 @@ const trips: Trip[] = [
 ];
 
 export default function HomeScreen() {
-
+  const globalStyles = useGlobalStyles();
+  const { colors } = useTheme();
   const [search, setSearch] = useState("");
 
   const filteredDestinations = destinations.filter(
@@ -218,7 +210,7 @@ export default function HomeScreen() {
           style={globalStyles.secondaryButton}
           onPress={handleChallenges}
         >
-          <Text style={globalStyles.secondcaryButtonText}>Explorar desafios</Text>
+          <Text style={globalStyles.secondaryButtonText}>Explorar desafios</Text>
         </TouchableOpacity>
       </View>
 

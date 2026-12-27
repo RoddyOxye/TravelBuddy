@@ -25,5 +25,3 @@ export const darkColors: ThemeColors = {
   textSecondary: '#D3B8AA',
   border: '#46312A',
 };
-
-export const colors = lightColors;
