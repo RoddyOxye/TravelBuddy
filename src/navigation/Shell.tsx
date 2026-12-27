@@ -7,6 +7,7 @@ import ItineraryScreen from '../screens/ItineraryScreen';
 import MapScreen from '../screens/MapScreen';
 import CommunityScreen from '../screens/CommunityScreen';
 import ProfileScreen from '../screens/ProfileScreen';
+import { useLanguage } from '../context/LanguageContext';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
@@ -20,6 +21,7 @@ const icons: Record<keyof TabParamList, keyof typeof Ionicons.glyphMap> = {
 
 export default function Shell() {
     const { colors } = useTheme();
+    const { t } = useLanguage();
 
     return (
         <Tab.Navigator
@@ -33,11 +35,11 @@ export default function Shell() {
                 ),
             })}
         >
-            <Tab.Screen name="Explore" component={HomeScreen} options={{ title: 'Explorar' }} />
-            <Tab.Screen name="Itinerary" component={ItineraryScreen} options={{ title: 'Roteiros' }} />
-            <Tab.Screen name="Map" component={MapScreen} options={{ title: 'Mapa' }} />
-            <Tab.Screen name="Community" component={CommunityScreen} options={{ title: 'Comunidade' }} />
-            <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Perfil' }} />
+            <Tab.Screen name="Explore" component={HomeScreen} options={{ title: t.tabs.explore }} />
+            <Tab.Screen name="Itinerary" component={ItineraryScreen} options={{ title: t.tabs.itinerary }} />
+            <Tab.Screen name="Map" component={MapScreen} options={{ title: t.tabs.map }} />
+            <Tab.Screen name="Community" component={CommunityScreen} options={{ title: t.tabs.community }} />
+            <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: t.tabs.profile }} />
         </Tab.Navigator>
     );
 }

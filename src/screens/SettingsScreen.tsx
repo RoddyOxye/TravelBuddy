@@ -6,15 +6,14 @@ import { useTheme } from '../context/ThemeContext';
 import SettingToggle from '../components/SettingToggle';
 import { useNavigation } from '@react-navigation/native';
 import type { RootNav } from '../navigation/types';
+import { useLanguage } from '../context/LanguageContext';
 
 type Preferences = {
-  language: 'pt' | 'en';
   notifications: boolean;
   location: boolean;
 };
 
 const defaultPreferences: Preferences = {
-  language: 'pt',
   notifications: true,
   location: true,
 };
@@ -28,6 +27,7 @@ export default function SettingsScreen(){
 
   const [loaded, setLoaded] = useState(false);
   const { colors, mode, setMode } = useTheme();
+  const { language, setLanguage } = useLanguage();
   const navigation = useNavigation<RootNav>();
   const isDark = mode === 'dark';
 
@@ -41,7 +41,6 @@ export default function SettingsScreen(){
           const parsed = JSON.parse(saved);
 
           setPreferences({
-            language: parsed.language === 'en' ? 'en' : 'pt',
             notifications:
               typeof parsed.notifications === 'boolean'
                 ? parsed.notifications
@@ -96,11 +95,11 @@ export default function SettingsScreen(){
     Alert.alert('Idioma', 'Seleciona o idioma:', [
       {
         text: 'Português',
-        onPress: () => updatePreference('language', 'pt'),
+        onPress: () => setLanguage('pt'),
       },
       {
         text: 'English',
-        onPress: () => updatePreference('language', 'en'),
+        onPress: () => setLanguage('en'),
       },
       {
         text: 'Cancelar',
@@ -272,7 +271,7 @@ export default function SettingsScreen(){
                 { color: colors.textSecondary },
               ]}
             >
-              {preferences.language === 'pt'
+              {language === 'pt'
                 ? 'Português (PT)'
                 : 'English (EN)'}{' '}
               ›

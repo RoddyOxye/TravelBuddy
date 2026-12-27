@@ -6,6 +6,7 @@ import { SafeAreaProvider, SafeAreaView, } from 'react-native-safe-area-context'
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import RootNavigator from './navigation/RootNavigator';
+import { LanguageProvider } from './context/LanguageContext';
 
 function AppContent() {
   const { mode, colors } = useTheme();
@@ -48,7 +49,9 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <AppContent />
+        <LanguageProvider>
+          <AppContent />
+        </LanguageProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );
