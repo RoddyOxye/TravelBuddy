@@ -7,6 +7,7 @@ import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import RootNavigator from './navigation/RootNavigator';
 import { LanguageProvider } from './context/LanguageContext';
+import './config/firebase';
 
 function AppContent() {
   const { mode, colors } = useTheme();
