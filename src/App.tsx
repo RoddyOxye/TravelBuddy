@@ -7,7 +7,7 @@ import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import RootNavigator from './navigation/RootNavigator';
 import { LanguageProvider } from './context/LanguageContext';
-import './config/firebase';
+import { AuthProvider } from './context/AuthContext';
 
 function AppContent() {
   const { mode, colors } = useTheme();
@@ -47,13 +47,15 @@ function AppContent() {
 }
 
 export default function App() {
-  return (
-    <SafeAreaProvider>
-      <ThemeProvider>
-        <LanguageProvider>
-          <AppContent />
-        </LanguageProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>
-  );
+    return (
+        <SafeAreaProvider>
+            <ThemeProvider>
+                <LanguageProvider>
+                    <AuthProvider>
+                        <AppContent />
+                    </AuthProvider>
+                </LanguageProvider>
+            </ThemeProvider>
+        </SafeAreaProvider>
+    );
 }

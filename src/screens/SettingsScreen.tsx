@@ -9,6 +9,7 @@ import type { RootNav } from '../navigation/types';
 import { useLanguage } from '../context/LanguageContext';
 import { signOut } from 'firebase/auth';
 import { auth } from '../config/firebase';
+import { useAuth } from '../context/AuthContext';
 
 type Preferences = {
   notifications: boolean;
@@ -32,8 +33,8 @@ export default function SettingsScreen(){
   const { language, setLanguage } = useLanguage();
   const navigation = useNavigation<RootNav>();
   const isDark = mode === 'dark';
+  const { logout } = useAuth();
 
-  // Carregar as preferências guardadas
   useEffect(() => {
     const loadPreferences = async () => {
       try {
@@ -63,7 +64,6 @@ export default function SettingsScreen(){
     loadPreferences();
   }, []);
 
-  // Guardar as preferências quando forem alteradas
   useEffect(() => {
     if (!loaded) return;
 
@@ -81,7 +81,6 @@ export default function SettingsScreen(){
     savePreferences();
   }, [preferences, loaded]);
 
-  // Atualizar uma preferência
   const updatePreference = <K extends keyof Preferences>(
     key: K,
     value: Preferences[K]
@@ -92,7 +91,6 @@ export default function SettingsScreen(){
     }));
   };
 
-  // Escolher idioma
   const changeLanguage = () => {
     Alert.alert('Idioma', 'Seleciona o idioma:', [
       {
@@ -112,7 +110,7 @@ export default function SettingsScreen(){
 
 const handleLogout = async () => {
     try {
-        await signOut(auth);
+        await logout();
     } catch {
         Alert.alert(
             language === 'pt'
@@ -148,7 +146,6 @@ const handleLogout = async () => {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        {/* CABEÇALHO */}
         <View style={styles.header}>
           <Pressable onPress={() => navigation.goBack()}>
             <Text
@@ -180,7 +177,6 @@ const handleLogout = async () => {
           A aventura, à tua medida.
         </Text>
 
-        {/* APARÊNCIA */}
         <Text
           style={[
             styles.sectionTitle,
@@ -238,8 +234,6 @@ const handleLogout = async () => {
             </View>
           </View>
         </View>
-
-        {/* IDIOMA */}
         <Text
           style={[
             styles.sectionTitle,
@@ -284,8 +278,6 @@ const handleLogout = async () => {
             </Text>
           </View>
         </Pressable>
-
-        {/* NA VIAGEM */}
         <Text
           style={[
             styles.sectionTitle,
@@ -323,7 +315,6 @@ const handleLogout = async () => {
           />
         </View>
 
-        {/* CONTA */}
         <Text
           style={[
             styles.sectionTitle,
@@ -370,7 +361,6 @@ const handleLogout = async () => {
           </Text>
         </Pressable>
 
-        {/* TESTES - VISÍVEL APENAS EM DESENVOLVIMENTO */}
         {__DEV__ && (
           <>
             <Text

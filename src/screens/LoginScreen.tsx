@@ -4,17 +4,15 @@ import {
     Image, ScrollView, Alert, KeyboardAvoidingView
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import {
-    signInWithEmailAndPassword,
-    sendPasswordResetEmail
-} from 'firebase/auth';
-import { auth } from '../config/firebase';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { styles } from '../styles/AuthScreenStyles';
 import AuthTabs from '../components/AuthTabs';
+import { useAuth } from '../context/AuthContext';
+import { isValidEmail } from '../utils/validation';
 
+const { login, resetPassword } = useAuth();
 
 export default function LoginScreen() {
     const { colors } = useTheme();
@@ -28,7 +26,7 @@ export default function LoginScreen() {
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     const handleLogin = async () => {
-        if (!validEmail.test(email.trim())) {
+        if (!isValidEmail(email.trim())) {
             Alert.alert(t.login.invalidEmail);
             return;
         }
@@ -41,9 +39,7 @@ export default function LoginScreen() {
         setLoading(true);
 
         try {
-            await signInWithEmailAndPassword(
-                auth, email.trim(), password
-            );
+            await login(email.trim(), password);
         } catch {
             Alert.alert(t.login.error);
         } finally {
@@ -60,7 +56,7 @@ export default function LoginScreen() {
         setLoading(true);
 
         try {
-            await sendPasswordResetEmail(auth, email.trim());
+            await resetPassword(email.trim());
             Alert.alert(t.login.resetSuccess);
         } catch {
             Alert.alert(t.login.resetError);

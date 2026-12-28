@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '../config/firebase';
+import { useAuth } from '../context/AuthContext';
 import type { RootStackParamList } from './types';
 import Shell from './Shell';
 import SettingsScreen from '../screens/SettingsScreen';
@@ -14,14 +13,9 @@ import LoadingScreen from '../screens/LoadingScreen';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function RootNavigator() {
-    const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
-    const [hasSeenWelcome, setHasSeenWelcome] = useState<boolean | null>(null);
 
-    useEffect(() => {
-        return onAuthStateChanged(auth, user => {
-            setLoggedIn(!!user);
-        });
-    }, []);
+    const { user, loading } = useAuth();
+    const [hasSeenWelcome, setHasSeenWelcome] = useState<boolean | null>(null);
 
     useEffect(() => {
         AsyncStorage.getItem('hasSeenWelcome')
@@ -34,7 +28,7 @@ export default function RootNavigator() {
             });
     }, []);
 
-    if (loggedIn === null || hasSeenWelcome === null) {
+    if (loading || hasSeenWelcome === null) {
         return <LoadingScreen />;
     }
 
@@ -48,14 +42,10 @@ export default function RootNavigator() {
 
     return (
         <Stack.Navigator screenOptions={{ headerShown: false }}>
-            {loggedIn ? (
+            {user ? (
                 <>
                     <Stack.Screen name="Shell" component={Shell} />
-
-                    <Stack.Screen
-                        name="Settings"
-                        component={SettingsScreen}
-                    />
+                    <Stack.Screen name="Settings" component={SettingsScreen} />
 
                     {__DEV__ && (
                         <Stack.Screen name="Welcome">
@@ -70,11 +60,7 @@ export default function RootNavigator() {
             ) : (
                 <>
                     <Stack.Screen name="Login" component={LoginScreen} />
-
-                    <Stack.Screen
-                        name="Register"
-                        component={RegisterScreen}
-                    />
+                    <Stack.Screen name="Register" component={RegisterScreen} />
                 </>
             )}
         </Stack.Navigator>

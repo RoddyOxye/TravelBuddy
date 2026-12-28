@@ -4,16 +4,15 @@ import {
     Image, ScrollView, Alert, KeyboardAvoidingView
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import {
-    createUserWithEmailAndPassword,
-    updateProfile
-} from 'firebase/auth';
-import { auth } from '../config/firebase';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { styles } from '../styles/AuthScreenStyles';
 import AuthTabs from '../components/AuthTabs';
+import { useAuth } from '../context/AuthContext';
+import { isValidEmail } from '../utils/validation';
+
+const { register } = useAuth();
 
 export default function RegisterScreen() {
     const { colors } = useTheme();
@@ -26,15 +25,13 @@ export default function RegisterScreen() {
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     const handleRegister = async () => {
         if (!name.trim()) {
             Alert.alert(t.register.requiredName);
             return;
         }
 
-        if (!validEmail.test(email.trim())) {
+        if (!isValidEmail(email.trim())) {
             Alert.alert(t.login.invalidEmail);
             return;
         }
@@ -52,15 +49,13 @@ export default function RegisterScreen() {
         setLoading(true);
 
         try {
-            const result = await createUserWithEmailAndPassword(
-                auth, email.trim(), password
+            const profileSaved = await register(
+                name, email, password
             );
 
-            await updateProfile(result.user, {
-                displayName: name.trim()
-            }).catch(() => {
+            if (!profileSaved) {
                 Alert.alert(t.register.profileError);
-            });
+            }
         } catch {
             Alert.alert(t.register.error);
         } finally {
