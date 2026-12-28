@@ -3,28 +3,22 @@ import {
     View, Text, TextInput, Pressable,
     Image, ScrollView, Alert, KeyboardAvoidingView
 } from 'react-native';
-
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
 import {
     createUserWithEmailAndPassword,
     updateProfile
 } from 'firebase/auth';
-
 import { auth } from '../config/firebase';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { styles } from '../styles/AuthScreenStyles';
 import AuthTabs from '../components/AuthTabs';
-import type { RootNav } from '../navigation/types';
 
 export default function RegisterScreen() {
     const { colors } = useTheme();
     const { t } = useLanguage();
     const globalStyles = useGlobalStyles();
-    const navigation = useNavigation<RootNav>();
-
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -66,11 +60,6 @@ export default function RegisterScreen() {
                 displayName: name.trim()
             }).catch(() => {
                 Alert.alert(t.register.profileError);
-            });
-
-            navigation.reset({
-                index: 0,
-                routes: [{ name: 'Shell' }]
             });
         } catch {
             Alert.alert(t.register.error);

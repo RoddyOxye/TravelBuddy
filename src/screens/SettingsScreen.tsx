@@ -7,6 +7,8 @@ import SettingToggle from '../components/SettingToggle';
 import { useNavigation } from '@react-navigation/native';
 import type { RootNav } from '../navigation/types';
 import { useLanguage } from '../context/LanguageContext';
+import { signOut } from 'firebase/auth';
+import { auth } from '../config/firebase';
 
 type Preferences = {
   notifications: boolean;
@@ -108,13 +110,17 @@ export default function SettingsScreen(){
     ]);
   };
 
-  // Terminar sessão
-  const handleLogout = () => {
-    Alert.alert(
-      'Em desenvolvimento',
-      'A funcionalidade de terminar sessão será integrada com o Supabase.'
-    )
-  };
+const handleLogout = async () => {
+    try {
+        await signOut(auth);
+    } catch {
+        Alert.alert(
+            language === 'pt'
+                ? 'Não foi possível terminar sessão.'
+                : 'Unable to sign out.'
+        );
+    }
+};
 
   if (!loaded) {
     return (

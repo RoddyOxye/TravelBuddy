@@ -4,18 +4,15 @@ import {
     Image, ScrollView, Alert, KeyboardAvoidingView
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
 import {
     signInWithEmailAndPassword,
     sendPasswordResetEmail
 } from 'firebase/auth';
-
 import { auth } from '../config/firebase';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { styles } from '../styles/AuthScreenStyles';
-import type { RootNav } from '../navigation/types';
 import AuthTabs from '../components/AuthTabs';
 
 
@@ -23,8 +20,6 @@ export default function LoginScreen() {
     const { colors } = useTheme();
     const { t } = useLanguage();
     const globalStyles = useGlobalStyles();
-    const navigation = useNavigation<RootNav>();
-
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -49,11 +44,6 @@ export default function LoginScreen() {
             await signInWithEmailAndPassword(
                 auth, email.trim(), password
             );
-
-            navigation.reset({
-                index: 0,
-                routes: [{ name: 'Shell' }]
-            });
         } catch {
             Alert.alert(t.login.error);
         } finally {
