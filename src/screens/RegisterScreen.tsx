@@ -12,10 +12,9 @@ import AuthTabs from '../components/AuthTabs';
 import { useAuth } from '../context/AuthContext';
 import { isValidEmail } from '../utils/validation';
 
-const { register } = useAuth();
-
 export default function RegisterScreen() {
     const { colors } = useTheme();
+    const { register } = useAuth();
     const { t } = useLanguage();
     const globalStyles = useGlobalStyles();
     const [name, setName] = useState('');

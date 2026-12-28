@@ -7,8 +7,6 @@ import SettingToggle from '../components/SettingToggle';
 import { useNavigation } from '@react-navigation/native';
 import type { RootNav } from '../navigation/types';
 import { useLanguage } from '../context/LanguageContext';
-import { signOut } from 'firebase/auth';
-import { auth } from '../config/firebase';
 import { useAuth } from '../context/AuthContext';
 
 type Preferences = {
@@ -329,7 +327,7 @@ const handleLogout = async () => {
           onPress={() =>
             Alert.alert(
               'Em desenvolvimento',
-              'A alteração da palavra-passe será integrada com o Supabase.'
+              'A alteração da palavra-passe será integrada com o Firebase.'
             )
           }
         >

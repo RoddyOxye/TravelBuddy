@@ -12,9 +12,8 @@ import AuthTabs from '../components/AuthTabs';
 import { useAuth } from '../context/AuthContext';
 import { isValidEmail } from '../utils/validation';
 
-const { login, resetPassword } = useAuth();
-
 export default function LoginScreen() {
+    const { login, resetPassword } = useAuth();
     const { colors } = useTheme();
     const { t } = useLanguage();
     const globalStyles = useGlobalStyles();
@@ -22,8 +21,6 @@ export default function LoginScreen() {
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
-
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     const handleLogin = async () => {
         if (!isValidEmail(email.trim())) {
@@ -48,7 +45,7 @@ export default function LoginScreen() {
     };
 
     const handleResetPassword = async () => {
-        if (!validEmail.test(email.trim())) {
+        if (!isValidEmail(email.trim())) {
             Alert.alert(t.login.invalidEmail);
             return;
         }
