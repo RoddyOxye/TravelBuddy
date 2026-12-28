@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-    View, Text, TextInput, Pressable,
+    Text, TextInput, Pressable,
     Image, ScrollView, Alert, KeyboardAvoidingView
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';

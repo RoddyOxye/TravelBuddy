@@ -10,14 +10,14 @@ export const en: Translations = {
     },
 
     login: {
-        tab: 'Iniciar sessão',
-        title: 'Que bom ver-te por aqui.',
-        subtitle: 'Entra e continua a tua próxima aventura.',
-        forgotPassword: 'Esqueceste-te da palavra-passe?',
-        button: 'Entrar',
-        error: 'Não foi possível iniciar sessão.',
-        resetSuccess: 'Se a conta existir, receberás um email de recuperação.',
-        resetError: 'Não foi possível recuperar a palavra-passe.',
+        tab: 'Sign in',
+        title: 'Good to see you again.',
+        subtitle: 'Sign in and continue your next adventure.',
+        forgotPassword: 'Forgot your password?',
+        button: 'Sign in',
+        error: 'Unable to sign in.',
+        resetSuccess: 'If the account exists, you will receive a recovery email.',
+        resetError: 'Unable to reset your password.',
     },
 
     auth: {
