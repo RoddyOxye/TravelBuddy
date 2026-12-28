@@ -40,4 +40,17 @@ export const styles = StyleSheet.create({
     button: {
         marginTop: 10,
     },
+
+    tabs: {
+        flexDirection: 'row',
+        borderRadius: 16,
+        padding: 4,
+        marginVertical: 10,
+    },
+    tab: {
+        flex: 1,
+        padding: 14,
+        borderRadius: 12,
+        alignItems: 'center',
+    },
 });

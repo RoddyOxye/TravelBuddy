@@ -16,6 +16,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { styles } from '../styles/AuthScreenStyles';
 import type { RootNav } from '../navigation/types';
+import AuthTabs from '../components/AuthTabs';
 
 
 export default function LoginScreen() {
@@ -98,6 +99,8 @@ export default function LoginScreen() {
                 <Text style={globalStyles.secondaryText}>
                     {t.login.subtitle}
                 </Text>
+
+                <AuthTabs active="login" />
 
                 <Text style={[styles.label, { color: colors.text }]}>
                     {t.login.email}

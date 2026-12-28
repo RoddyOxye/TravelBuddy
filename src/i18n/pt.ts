@@ -8,6 +8,7 @@ export const pt = {
     },
 
     login: {
+        tab: 'Iniciar sessão',
         title: 'Que bom ver-te por aqui.',
         subtitle: 'Entra e continua a tua próxima aventura.',
         email: 'Email',
@@ -21,6 +22,21 @@ export const pt = {
         error: 'Não foi possível iniciar sessão.',
         resetSuccess: 'Se a conta existir, receberás um email de recuperação.',
         resetError: 'Não foi possível recuperar a palavra-passe.',
+    },
+
+    register: {
+        title: 'A tua próxima aventura começa aqui.',
+        subtitle: 'Cria uma conta e começa a explorar.',
+        tab: 'Criar conta',
+        name: 'Nome',
+        namePlaceholder: 'Introduz o teu nome',
+        confirmPassword: 'Confirmar palavra-passe',
+        button: 'Criar conta',
+        requiredName: 'Introduz o teu nome.',
+        passwordLength: 'A palavra-passe deve ter pelo menos 8 caracteres.',
+        passwordMismatch: 'As palavras-passe não coincidem.',
+        error: 'Não foi possível criar a conta.',
+        profileError: 'Conta criada, mas não foi possível guardar o nome.',
     },
 };
 

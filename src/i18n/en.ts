@@ -10,6 +10,7 @@ export const en: Translations = {
     },
 
     login: {
+        tab: 'Sign in',
         title: 'Good to see you again.',
         subtitle: 'Sign in and continue your next adventure.',
         email: 'Email',
@@ -23,6 +24,21 @@ export const en: Translations = {
         error: 'Unable to sign in.',
         resetSuccess: 'If the account exists, you will receive a recovery email.',
         resetError: 'Unable to reset your password.',
+    },
+
+    register: {
+        title: 'Your next adventure starts here.',
+        subtitle: 'Create an account and start exploring.',
+        tab: 'Create account',
+        name: 'Name',
+        namePlaceholder: 'Enter your name',
+        confirmPassword: 'Confirm password',
+        button: 'Create account',
+        requiredName: 'Enter your name.',
+        passwordLength: 'Your password must be at least 8 characters long.',
+        passwordMismatch: 'Passwords do not match.',
+        error: 'Unable to create your account.',
+        profileError: 'Account created, but your name could not be saved.',
     },
 };
 

@@ -12,8 +12,9 @@ export type TabParamList = {
 export type RootStackParamList = {
     Welcome: undefined;
     Login: undefined;
+    Register: undefined;
     Shell: NavigatorScreenParams<TabParamList>;
     Settings: undefined;
-}
+};
 
 export type RootNav = NativeStackNavigationProp<RootStackParamList>;
