@@ -106,13 +106,13 @@ export default function SettingsScreen(){
     ]);
   };
 
-const handleLogout = async () => {
+  const handleLogout = async () => {
     try {
-        await logout();
+      await logout();
     } catch {
-        Alert.alert(t.settings.logoutError);
+      Alert.alert(t.settings.logoutError);
     }
-};
+  };
 
   if (!loaded) {
     return (
