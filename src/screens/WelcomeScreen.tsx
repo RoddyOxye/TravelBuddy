@@ -1,6 +1,7 @@
 import { View, Text, Image, Pressable } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { styles } from '../styles/welcomeStyles';
+import { WELCOME_STORAGE_KEY } from '../utils/storageKeys';
 
 type Props = {
     onContinue: () => void;
@@ -10,7 +11,7 @@ export default function WelcomeScreen({ onContinue }: Props) {
 
     const handleStart = async () => {
         try {
-            await AsyncStorage.setItem('hasSeenWelcome', 'true');
+            await AsyncStorage.setItem(WELCOME_STORAGE_KEY, 'true');
         } catch (error) {
             console.error('Erro ao guardar boas-vindas:', error);
         }

@@ -52,6 +52,30 @@ export const pt = {
         error: 'Não foi possível criar a conta.',
         profileError: 'Conta criada, mas não foi possível guardar o nome.',
     },
+
+    settings: {
+        title: 'Definições',
+        subtitle: 'A aventura, à tua medida.',
+        appearance: 'APARÊNCIA',
+        theme: 'Tema',
+        light: 'Claro',
+        dark: 'Escuro',
+        languageSection: 'IDIOMA',
+        language: 'Idioma',
+        selectLanguage: 'Seleciona o idioma:',
+        cancel: 'Cancelar',
+        travel: 'NA VIAGEM',
+        notifications: 'Notificações de proximidade',
+        location: 'Localização durante a viagem',
+        account: 'CONTA',
+        changePassword: 'Alterar palavra-passe',
+        logout: 'Terminar sessão',
+        logoutError: 'Não foi possível terminar sessão.',
+        inDevelopment: 'Em desenvolvimento',
+        changePasswordInfo: 'A alteração da palavra-passe será integrada com o Firebase.',
+        development: 'DESENVOLVIMENTO',
+        testWelcome: 'Testar página de boas-vindas',
+    },
 };
 
 export type Translations = typeof pt;

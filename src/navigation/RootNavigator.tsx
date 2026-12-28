@@ -9,6 +9,7 @@ import WelcomeScreen from '../screens/WelcomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen';
 import LoadingScreen from '../screens/LoadingScreen';
+import { WELCOME_STORAGE_KEY } from '../utils/storageKeys';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -18,7 +19,7 @@ export default function RootNavigator() {
     const [hasSeenWelcome, setHasSeenWelcome] = useState<boolean | null>(null);
 
     useEffect(() => {
-        AsyncStorage.getItem('hasSeenWelcome')
+        AsyncStorage.getItem(WELCOME_STORAGE_KEY)
             .then(value => {
                 setHasSeenWelcome(value === 'true');
             })

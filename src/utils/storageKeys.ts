@@ -1,0 +1,1 @@
+export const WELCOME_STORAGE_KEY = 'travelbuddy_has_seen_welcome';
