@@ -78,5 +78,19 @@ export const en: Translations = {
         development: 'DEVELOPMENT',
         testWelcome: 'Test welcome screen',
     },
+
+    profile: {
+        title: 'Your profile',
+        defaultName: 'Adventurer',
+        memberSince: 'Exploring the world since',
+        trips: 'Trips',
+        places: 'Places visited',
+        medals: 'Medals',
+        achievements: 'Achievement collection',
+        history: 'Your passport of memories',
+        statsPending: 'Statistics are not available yet.',
+        emptyAchievements: 'No achievements recorded yet.',
+        emptyHistory: 'No trips recorded yet.',
+    },
 };
 

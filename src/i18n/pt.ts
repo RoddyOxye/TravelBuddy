@@ -76,6 +76,20 @@ export const pt = {
         development: 'DESENVOLVIMENTO',
         testWelcome: 'Testar página de boas-vindas',
     },
+
+    profile: {
+        title: 'O teu perfil',
+        defaultName: 'Aventureiro',
+        memberSince: 'De mochila às costas desde',
+        trips: 'Viagens',
+        places: 'Locais visitados',
+        medals: 'Medalhas',
+        achievements: 'Caderneta de conquistas',
+        history: 'O teu passaporte de memórias',
+        statsPending: 'Estatísticas ainda indisponíveis.',
+        emptyAchievements: 'Ainda não existem conquistas registadas.',
+        emptyHistory: 'Ainda não existem viagens registadas.',
+    },
 };
 
 export type Translations = typeof pt;
