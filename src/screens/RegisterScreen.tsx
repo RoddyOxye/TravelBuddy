@@ -31,7 +31,7 @@ export default function RegisterScreen() {
         }
 
         if (!isValidEmail(email.trim())) {
-            Alert.alert(t.login.invalidEmail);
+            Alert.alert(t.auth.invalidEmail);
             return;
         }
 
@@ -113,12 +113,12 @@ export default function RegisterScreen() {
                 <Text style={[
                     styles.label, { color: colors.text }
                 ]}>
-                    {t.login.email}
+                    {t.auth.email}
                 </Text>
 
                 <TextInput
                     style={globalStyles.input}
-                    placeholder="email@exemplo.com"
+                    placeholder={t.auth.emailPlaceholder}
                     placeholderTextColor={colors.textSecondary}
                     keyboardType="email-address"
                     autoCapitalize="none"
@@ -130,7 +130,7 @@ export default function RegisterScreen() {
                 <Text style={[
                     styles.label, { color: colors.text }
                 ]}>
-                    {t.login.password}
+                    {t.auth.password}
                 </Text>
 
                 <View style={styles.passwordRow}>
@@ -139,7 +139,7 @@ export default function RegisterScreen() {
                             globalStyles.input,
                             styles.passwordInput
                         ]}
-                        placeholder={t.login.passwordPlaceholder}
+                        placeholder={t.auth.passwordPlaceholder}
                         placeholderTextColor={colors.textSecondary}
                         secureTextEntry={!showPassword}
                         value={password}
@@ -184,7 +184,7 @@ export default function RegisterScreen() {
                 >
                     <Text style={globalStyles.primaryButtonText}>
                         {loading
-                            ? t.login.loading
+                            ? t.auth.loading
                             : t.register.button}
                     </Text>
                 </Pressable>

@@ -7,21 +7,24 @@ export const pt = {
         profile: 'Perfil',
     },
 
-    login: {
-        tab: 'Iniciar sessão',
-        title: 'Que bom ver-te por aqui.',
-        subtitle: 'Entra e continua a tua próxima aventura.',
+    auth: {
         email: 'Email',
+        emailPlaceholder: 'email@exemplo.com',
         password: 'Palavra-passe',
         passwordPlaceholder: 'Introduz a palavra-passe',
-        forgotPassword: 'Esqueceste-te da palavra-passe?',
-        button: 'Entrar',
         loading: 'Aguarda...',
         invalidEmail: 'Introduz um email válido.',
         requiredPassword: 'Introduz a palavra-passe.',
-        error: 'Não foi possível iniciar sessão.',
-        resetSuccess: 'Se a conta existir, receberás um email de recuperação.',
-        resetError: 'Não foi possível recuperar a palavra-passe.',
+        showPassword: 'Mostrar palavra-passe',
+        hidePassword: 'Ocultar palavra-passe',
+
+        errors: {
+            invalidCredentials: 'Email ou palavra-passe incorretos.',
+            emailInUse: 'Este email já está registado.',
+            weakPassword: 'A palavra-passe não cumpre os requisitos.',
+            networkError: 'Verifica a tua ligação à Internet.',
+            tooManyRequests: 'Demasiadas tentativas. Tenta novamente mais tarde.',
+        },
     },
 
     register: {

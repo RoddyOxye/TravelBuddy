@@ -24,12 +24,12 @@ export default function LoginScreen() {
 
     const handleLogin = async () => {
         if (!isValidEmail(email.trim())) {
-            Alert.alert(t.login.invalidEmail);
+            Alert.alert(t.auth.invalidEmail);
             return;
         }
 
         if (!password) {
-            Alert.alert(t.login.requiredPassword);
+            Alert.alert(t.auth.requiredPassword);
             return;
         }
 
@@ -86,12 +86,12 @@ export default function LoginScreen() {
                 <AuthTabs active="login" />
 
                 <Text style={[styles.label, { color: colors.text }]}>
-                    {t.login.email}
+                    {t.auth.email}
                 </Text>
 
                 <TextInput
                     style={globalStyles.input}
-                    placeholder="email@exemplo.com"
+                    placeholder={t.auth.emailPlaceholder}
                     placeholderTextColor={colors.textSecondary}
                     keyboardType="email-address"
                     autoCapitalize="none"
@@ -101,7 +101,7 @@ export default function LoginScreen() {
                 />
 
                 <Text style={[styles.label, { color: colors.text }]}>
-                    {t.login.password}
+                    {t.auth.password}
                 </Text>
 
                 <View style={styles.passwordRow}>
@@ -110,7 +110,7 @@ export default function LoginScreen() {
                             globalStyles.input,
                             styles.passwordInput
                         ]}
-                        placeholder={t.login.passwordPlaceholder}
+                        placeholder={t.auth.passwordPlaceholder}
                         placeholderTextColor={colors.textSecondary}
                         secureTextEntry={!showPassword}
                         value={password}
@@ -146,7 +146,7 @@ export default function LoginScreen() {
                     disabled={loading}
                 >   
                     <Text style={globalStyles.primaryButtonText}>
-                        {loading ? t.login.loading : t.login.button}
+                        {loading ? t.auth.loading : t.login.button}
                     </Text>
                 </Pressable>
             </ScrollView>

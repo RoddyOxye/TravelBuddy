@@ -9,23 +9,26 @@ export const en: Translations = {
         profile: 'Profile',
     },
 
-    login: {
-        tab: 'Sign in',
-        title: 'Good to see you again.',
-        subtitle: 'Sign in and continue your next adventure.',
+    auth: {
         email: 'Email',
+        emailPlaceholder: 'email@example.com',
         password: 'Password',
         passwordPlaceholder: 'Enter your password',
-        forgotPassword: 'Forgot your password?',
-        button: 'Sign in',
         loading: 'Please wait...',
         invalidEmail: 'Enter a valid email address.',
         requiredPassword: 'Enter your password.',
-        error: 'Unable to sign in.',
-        resetSuccess: 'If the account exists, you will receive a recovery email.',
-        resetError: 'Unable to reset your password.',
-    },
+        showPassword: 'Show password',
+        hidePassword: 'Hide password',
 
+        errors: {
+            invalidCredentials: 'Incorrect email or password.',
+            emailInUse: 'This email is already registered.',
+            weakPassword: 'The password does not meet the requirements.',
+            networkError: 'Check your Internet connection.',
+            tooManyRequests: 'Too many attempts. Try again later.',
+        },
+    },
+    
     register: {
         title: 'Your next adventure starts here.',
         subtitle: 'Create an account and start exploring.',
