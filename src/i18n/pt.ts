@@ -27,6 +27,17 @@ export const pt = {
         },
     },
 
+    login: {
+        tab: 'Iniciar sessão',
+        title: 'Que bom ver-te por aqui.',
+        subtitle: 'Entra e continua a tua próxima aventura.',
+        forgotPassword: 'Esqueceste-te da palavra-passe?',
+        button: 'Entrar',
+        error: 'Não foi possível iniciar sessão.',
+        resetSuccess: 'Se a conta existir, receberás um email de recuperação.',
+        resetError: 'Não foi possível recuperar a palavra-passe.',
+    },
+
     register: {
         title: 'A tua próxima aventura começa aqui.',
         subtitle: 'Cria uma conta e começa a explorar.',

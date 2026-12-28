@@ -7,9 +7,10 @@ import type { RootNav } from '../navigation/types';
 
 type Props = {
     active: 'login' | 'register';
+    disabled?: boolean;
 };
 
-export default function AuthTabs({ active }: Props) {
+export default function AuthTabs({ active, disabled }: Props) {
     const { colors } = useTheme();
     const { t } = useLanguage();
     const navigation = useNavigation<RootNav>();
@@ -27,7 +28,7 @@ export default function AuthTabs({ active }: Props) {
                     }
                 ]}
                 onPress={() => navigation.replace('Login')}
-                disabled={active === 'login'}
+                disabled={ disabled || active === 'login'}
             >
                 <Text style={{
                     color: active === 'login'
@@ -46,7 +47,7 @@ export default function AuthTabs({ active }: Props) {
                     }
                 ]}
                 onPress={() => navigation.replace('Register')}
-                disabled={active === 'register'}
+                disabled={disabled || active === 'register'}
             >
                 <Text style={{
                     color: active === 'register'

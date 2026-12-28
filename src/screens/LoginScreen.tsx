@@ -3,7 +3,6 @@ import {
     View, Text, TextInput, Pressable,
     Image, ScrollView, Alert, KeyboardAvoidingView
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
@@ -11,6 +10,8 @@ import { styles } from '../styles/AuthScreenStyles';
 import AuthTabs from '../components/AuthTabs';
 import { useAuth } from '../context/AuthContext';
 import { isValidEmail } from '../utils/validation';
+import PasswordInput from '../components/PasswordInput';
+import { getAuthErrorMessage } from '../utils/authErrors';
 
 export default function LoginScreen() {
     const { login, resetPassword } = useAuth();
@@ -19,7 +20,6 @@ export default function LoginScreen() {
     const globalStyles = useGlobalStyles();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const handleLogin = async () => {
@@ -37,8 +37,8 @@ export default function LoginScreen() {
 
         try {
             await login(email.trim(), password);
-        } catch {
-            Alert.alert(t.login.error);
+        } catch(error) {
+            Alert.alert(getAuthErrorMessage(error, t, t.login.error));
         } finally {
             setLoading(false);
         }
@@ -46,7 +46,7 @@ export default function LoginScreen() {
 
     const handleResetPassword = async () => {
         if (!isValidEmail(email.trim())) {
-            Alert.alert(t.login.invalidEmail);
+            Alert.alert(t.auth.invalidEmail);
             return;
         }
 
@@ -55,8 +55,8 @@ export default function LoginScreen() {
         try {
             await resetPassword(email.trim());
             Alert.alert(t.login.resetSuccess);
-        } catch {
-            Alert.alert(t.login.resetError);
+        } catch(error) {
+            Alert.alert(getAuthErrorMessage(error, t, t.login.resetError));
         } finally {
             setLoading(false);
         }
@@ -83,7 +83,7 @@ export default function LoginScreen() {
                     {t.login.subtitle}
                 </Text>
 
-                <AuthTabs active="login" />
+                <AuthTabs active="login"  disabled={loading} />
 
                 <Text style={[styles.label, { color: colors.text }]}>
                     {t.auth.email}
@@ -104,31 +104,10 @@ export default function LoginScreen() {
                     {t.auth.password}
                 </Text>
 
-                <View style={styles.passwordRow}>
-                    <TextInput
-                        style={[
-                            globalStyles.input,
-                            styles.passwordInput
-                        ]}
-                        placeholder={t.auth.passwordPlaceholder}
-                        placeholderTextColor={colors.textSecondary}
-                        secureTextEntry={!showPassword}
-                        value={password}
-                        onChangeText={setPassword}
-                    />
-
-                    <Pressable
-                        onPress={() => setShowPassword(!showPassword)}
-                    >
-                        <Ionicons
-                            name={showPassword
-                                ? 'eye-off-outline'
-                                : 'eye-outline'}
-                            size={24}
-                            color={colors.textSecondary}
-                        />
-                    </Pressable>
-                </View>
+                <PasswordInput
+                    value={password}
+                    onChangeText={setPassword}
+                />
 
                 <Pressable
                     style={styles.forgotPassword}

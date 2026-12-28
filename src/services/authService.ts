@@ -6,9 +6,9 @@ import {
     updateProfile,
     signOut
 } from 'firebase/auth';
-
 import type { User } from 'firebase/auth';
 import { auth } from '../config/firebase';
+import {getAuthErrorCode} from '../utils/authErrors';
 
 export type AuthUser = {
     uid: string;
@@ -60,7 +60,13 @@ export async function logout() {
 }
 
 export async function resetPassword(email: string) {
-    await sendPasswordResetEmail(auth, email.trim());
+    try{
+        await sendPasswordResetEmail(auth, email.trim());
+    }catch(error){
+        if(getAuthErrorCode(error) !== 'auth/user-not-found'){
+            throw error;
+        }
+    }
 }
 
 export function watchAuth(callback: (user: AuthUser | null) => void) {

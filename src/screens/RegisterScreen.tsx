@@ -3,7 +3,6 @@ import {
     View, Text, TextInput, Pressable,
     Image, ScrollView, Alert, KeyboardAvoidingView
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
@@ -11,6 +10,8 @@ import { styles } from '../styles/AuthScreenStyles';
 import AuthTabs from '../components/AuthTabs';
 import { useAuth } from '../context/AuthContext';
 import { isValidEmail } from '../utils/validation';
+import PasswordInput from '../components/PasswordInput';
+import { getAuthErrorMessage } from '../utils/authErrors';
 
 export default function RegisterScreen() {
     const { colors } = useTheme();
@@ -21,7 +22,6 @@ export default function RegisterScreen() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const handleRegister = async () => {
@@ -55,8 +55,8 @@ export default function RegisterScreen() {
             if (!profileSaved) {
                 Alert.alert(t.register.profileError);
             }
-        } catch {
-            Alert.alert(t.register.error);
+        } catch(error) {
+            Alert.alert(getAuthErrorMessage(error, t, t.register.error));
         } finally {
             setLoading(false);
         }
@@ -94,8 +94,7 @@ export default function RegisterScreen() {
                     {t.register.subtitle}
                 </Text>
 
-                <AuthTabs active="register" />
-
+                <AuthTabs active="register" disabled={loading} />
                 <Text style={[
                     styles.label, { color: colors.text }
                 ]}>
@@ -133,31 +132,10 @@ export default function RegisterScreen() {
                     {t.auth.password}
                 </Text>
 
-                <View style={styles.passwordRow}>
-                    <TextInput
-                        style={[
-                            globalStyles.input,
-                            styles.passwordInput
-                        ]}
-                        placeholder={t.auth.passwordPlaceholder}
-                        placeholderTextColor={colors.textSecondary}
-                        secureTextEntry={!showPassword}
-                        value={password}
-                        onChangeText={setPassword}
-                    />
-
-                    <Pressable
-                        onPress={() => setShowPassword(!showPassword)}
-                    >
-                        <Ionicons
-                            name={showPassword
-                                ? 'eye-off-outline'
-                                : 'eye-outline'}
-                            size={24}
-                            color={colors.textSecondary}
-                        />
-                    </Pressable>
-                </View>
+                <PasswordInput
+                    value={password}
+                    onChangeText={setPassword}
+                />
 
                 <Text style={[
                     styles.label, { color: colors.text }
@@ -165,15 +143,11 @@ export default function RegisterScreen() {
                     {t.register.confirmPassword}
                 </Text>
 
-                <TextInput
-                    style={globalStyles.input}
-                    placeholder={t.register.confirmPassword}
-                    placeholderTextColor={colors.textSecondary}
-                    secureTextEntry={!showPassword}
+                <PasswordInput
                     value={confirmPassword}
                     onChangeText={setConfirmPassword}
+                    placeholder={t.register.confirmPassword}
                 />
-
                 <Pressable
                     style={[
                         globalStyles.primaryButton,
