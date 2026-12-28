@@ -14,6 +14,7 @@ export const en: Translations = {
         subtitle: 'Sign in and continue your next adventure.',
         email: 'Email',
         password: 'Password',
+        passwordPlaceholder: 'Enter your password',
         forgotPassword: 'Forgot your password?',
         button: 'Sign in',
         loading: 'Please wait...',

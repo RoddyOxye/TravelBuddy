@@ -12,6 +12,7 @@ export const pt = {
         subtitle: 'Entra e continua a tua próxima aventura.',
         email: 'Email',
         password: 'Palavra-passe',
+        passwordPlaceholder: 'Introduz a palavra-passe',
         forgotPassword: 'Esqueceste-te da palavra-passe?',
         button: 'Entrar',
         loading: 'Aguarda...',
