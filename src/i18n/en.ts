@@ -9,6 +9,24 @@ export const en: Translations = {
         profile: 'Profile',
     },
 
+    explore: {
+        eyebrow: 'Portugal, waiting for you',
+        greeting: 'Where are we going today?',
+        defaultName: 'traveler',
+        searchPlaceholder: 'Destinations, monuments, adventures...',
+        discoverTitle: 'Your next discovery',
+        categories: {
+            all: 'For you',
+            cities: 'Cities',
+            nature: 'Nature',
+            culture: 'Culture',
+        },
+        loading: 'Loading destinations...',
+        error: 'Unable to load destinations.',
+        retry: 'Try again',
+        empty: 'No destinations found.',
+    },
+
     login: {
         tab: 'Sign in',
         title: 'Good to see you again.',

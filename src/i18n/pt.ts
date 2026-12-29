@@ -7,6 +7,24 @@ export const pt = {
         profile: 'Perfil',
     },
 
+    explore: {
+        eyebrow: 'Portugal, à tua espera',
+        greeting: 'Onde vamos hoje?',
+        defaultName: 'viajante',
+        searchPlaceholder: 'Destinos, monumentos, aventuras...',
+        discoverTitle: 'A tua próxima descoberta',
+        categories: {
+            all: 'Para ti',
+            cities: 'Cidades',
+            nature: 'Natureza',
+            culture: 'Cultura',
+        },
+        loading: 'A carregar destinos...',
+        error: 'Não foi possível carregar os destinos.',
+        retry: 'Tentar outra vez',
+        empty: 'Nenhum destino encontrado.',
+    },
+
     auth: {
         email: 'Email',
         emailPlaceholder: 'email@exemplo.com',
