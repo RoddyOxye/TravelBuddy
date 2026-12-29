@@ -15,6 +15,7 @@ export type RootStackParamList = {
     Register: undefined;
     Shell: NavigatorScreenParams<TabParamList>;
     Settings: undefined;
+    EditProfile: undefined;
 };
 
 export type RootNav = NativeStackNavigationProp<RootStackParamList>;
