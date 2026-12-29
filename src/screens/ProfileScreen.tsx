@@ -6,13 +6,14 @@ import { useNavigation } from '@react-navigation/native';
 import type { RootNav } from '../navigation/types';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
-import { useAuth } from '../context/AuthContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { styles } from '../styles/ProfileScreenStyles';
+import { useProfile } from '../hooks/useProfile';
+import { AVATARS } from '../constants/avatars';
 
 export default function ProfileScreen() {
 
-    const { user } = useAuth();
+    const { user, avatarId } = useProfile();
     const { colors } = useTheme();
     const { t } = useLanguage();
     const globalStyles = useGlobalStyles();
@@ -65,16 +66,9 @@ export default function ProfileScreen() {
             {/* Dados do utilizador */}
             <View style={styles.profile}>
                 <Image
-                    source={
-                        user.photoURL
-                            ? { uri: user.photoURL }
-                            : require('../images/mascot-camera.png')
-                    }
-                    style={[
-                        styles.avatar,
-                        user.photoURL && styles.photo
-                    ]}
-                    resizeMode={user.photoURL ? 'cover' : 'contain'}
+                    source={AVATARS[avatarId]}
+                    style={styles.avatar}
+                    resizeMode="contain"
                 />
 
                 <Text style={[
@@ -93,6 +87,15 @@ export default function ProfileScreen() {
                         {t.profile.memberSince} {year}.
                     </Text>
                 )}
+
+                <Pressable
+                    style={globalStyles.secondaryButton}
+                    onPress={() => navigation.navigate('EditProfile')}
+                >
+                    <Text style={globalStyles.secondaryButtonText}>
+                        {t.profile.editProfile}
+                    </Text>
+                </Pressable>
             </View>
 
             {/* Estatísticas */}

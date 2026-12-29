@@ -76,3 +76,16 @@ export function watchAuth(callback: (user: AuthUser | null) => void) {
         callback(user ? getUserData(user) : null);
     });
 }
+
+export async function updateName(name: string) {
+    const user = auth.currentUser;
+
+    if(!user){
+        throw new Error('Utilizador não autenticado');
+    }
+
+    await updateProfile(user, {
+        displayName: name.trim()
+    });
+    return getUserData(user);
+}

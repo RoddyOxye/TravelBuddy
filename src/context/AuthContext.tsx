@@ -10,6 +10,7 @@ type AuthContextValue = {
     register: (name: string, email: string, password: string) => Promise<boolean>;
     logout: () => Promise<void>;
     resetPassword: (email: string) => Promise<void>;
+    updateName: (name: string) => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -47,6 +48,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
     };
 
+    const updateName = async (name: string) => {
+        const updateUser = await authService.updateName(name);
+
+        setUser(current => current?.uid === updateUser.uid ? updateUser : current);
+    };
+
     return (
         <AuthContext value={{
             // O Firebase autentica o utilizador antes de guardar o nome.
@@ -57,7 +64,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             login: authService.login,
             register,
             logout: authService.logout,
-            resetPassword: authService.resetPassword
+            resetPassword: authService.resetPassword,
+            updateName
         }}>
             {children}
         </AuthContext>
