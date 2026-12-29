@@ -1,11 +1,9 @@
 import {
     View, Text, Image, Pressable, ScrollView
 } from 'react-native';
-
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { RootNav } from '../navigation/types';
-
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';

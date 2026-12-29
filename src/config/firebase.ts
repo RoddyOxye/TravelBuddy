@@ -3,6 +3,7 @@ import { initializeAuth } from 'firebase/auth';
 // @ts-expect-error - Tipos incompletos do Firebase para React Native
 import { getReactNativePersistence } from 'firebase/auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
     apiKey: "AIzaSyDdREDn1zEwSxTKvFL_k5Ronx3W3lycYUY",
@@ -14,6 +15,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+export const db = getFirestore(app);
 export const auth = initializeAuth(app, {
     persistence: getReactNativePersistence(AsyncStorage)
 });
