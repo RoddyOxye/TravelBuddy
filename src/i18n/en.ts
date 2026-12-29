@@ -11,7 +11,7 @@ export const en: Translations = {
 
     explore: {
         eyebrow: 'Portugal, waiting for you',
-        greeting: 'Where are we going today?',
+        greeting: 'Where are we going today',
         defaultName: 'traveler',
         searchPlaceholder: 'Destinations, monuments, adventures...',
         discoverTitle: 'Your next discovery',
@@ -41,6 +41,15 @@ export const en: Translations = {
             snow: 'Snow',
             storm: 'Thunderstorm',
         },
+    },
+
+    destination: {
+        back: 'Back',
+        country: 'Portugal',
+        discover: 'Discover',
+        loading: 'Loading destination...',
+        error: 'Unable to load this destination.',
+        retry: 'Try again',
     },
 
     login: {

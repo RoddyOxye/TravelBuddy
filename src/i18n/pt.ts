@@ -9,7 +9,7 @@ export const pt = {
 
     explore: {
         eyebrow: 'Portugal, à tua espera',
-        greeting: 'Onde vamos hoje?',
+        greeting: 'Onde vamos hoje',
         defaultName: 'viajante',
         searchPlaceholder: 'Destinos, monumentos, aventuras...',
         discoverTitle: 'A tua próxima descoberta',
@@ -39,6 +39,15 @@ export const pt = {
             snow: 'Neve',
             storm: 'Trovoada',
         },
+    },
+
+    destination: {
+        back: 'Voltar',
+        country: 'Portugal',
+        discover: 'Descobrir',
+        loading: 'A carregar destino...',
+        error: 'Não foi possível carregar este destino.',
+        retry: 'Tentar outra vez',
     },
 
     auth: {

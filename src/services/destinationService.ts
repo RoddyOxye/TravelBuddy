@@ -26,7 +26,7 @@ async function fetchSummary(title: string, language: Language): Promise<WikiSumm
     const url = `https://${language}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
 
     const response = await fetch(url, {
-        headers: { 'Api-User-Agent': 'TravelBuddy/1.0 (projeto académico)' },
+        headers: { 'User-Agent': 'TravelBuddy/1.0 (projeto academico; React Native)' },
     });
 
     if (!response.ok) {
@@ -47,22 +47,36 @@ function toLargeImage(url: string): string {
     return url.replace('/330px-', '/960px-');
 }
 
+// Junta uma entrada da lista com o resumo da Wikipedia
+async function loadDestination(entry: DestinationEntry, language: Language): Promise<Destination> {
+    const summary = await fetchSummary(entry.wikiTitle[language], language);
+
+    return {
+        id: entry.id,
+        category: entry.category,
+        name: summary.title,
+        tagline: summary.description ?? '',
+        description: summary.extract,
+        image: summary.thumbnail ? toLargeImage(summary.thumbnail.source) : null,
+        latitude: summary.coordinates?.lat ?? null,
+        longitude: summary.coordinates?.lon ?? null,
+    };
+}
+
+// Um só destino, para o ecrã Destino
+export async function getDestination(id: string, language: Language): Promise<Destination> {
+    const entry = destinationEntries.find(item => item.id === id);
+
+    if (!entry) {
+        throw new Error(`Destino desconhecido: "${id}"`);
+    }
+
+    return loadDestination(entry, language);
+}
+
 export async function getDestinations(language: Language): Promise<Destination[]> {
     const results = await Promise.allSettled(
-        destinationEntries.map(async entry => {
-            const summary = await fetchSummary(entry.wikiTitle[language], language);
-
-            return {
-                id: entry.id,
-                category: entry.category,
-                name: summary.title,
-                tagline: summary.description ?? '',
-                description: summary.extract,
-                image: summary.thumbnail ? toLargeImage(summary.thumbnail.source) : null,
-                latitude: summary.coordinates?.lat ?? null,
-                longitude: summary.coordinates?.lon ?? null,
-            };
-        })
+        destinationEntries.map(entry => loadDestination(entry, language))
     );
 
     const destinations: Destination[] = [];
