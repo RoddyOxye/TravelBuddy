@@ -40,4 +40,18 @@ export const styles = StyleSheet.create({
 
     // Estados (a carregar, erro, vazio)
     stateBox: { alignItems: 'center', paddingVertical: 32, gap: 12 },
+
+    // Cartão do tempo
+    weatherCard: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 14,
+        borderRadius: 24,
+        padding: 18,
+        marginTop: 16,
+    },
+    weatherInfo: { flex: 1, gap: 2 },
+    weatherCity: { fontSize: 18, fontWeight: '700' },
+    weatherRight: { alignItems: 'flex-end' },
+    weatherTemp: { fontSize: 36, fontWeight: '800' },
 });

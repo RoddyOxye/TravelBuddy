@@ -27,7 +27,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "FFF8EE"
+          "backgroundColor": "#FFF8EE"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O TravelBuddy usa a tua localização para mostrar o tempo onde estás."
         }
       ]
     ]

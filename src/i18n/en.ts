@@ -27,6 +27,22 @@ export const en: Translations = {
         empty: 'No destinations found.',
     },
 
+    weather: {
+        defaultCity: 'Lisbon',
+        yourLocation: 'Your location',
+        goodDay: 'A great day to go out.',
+        indoorDay: 'A good day for a museum.',
+        conditions: {
+            clear: 'Clear sky',
+            partlyCloudy: 'Partly cloudy',
+            cloudy: 'Cloudy',
+            fog: 'Fog',
+            rain: 'Rain',
+            snow: 'Snow',
+            storm: 'Thunderstorm',
+        },
+    },
+
     login: {
         tab: 'Sign in',
         title: 'Good to see you again.',

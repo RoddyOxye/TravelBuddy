@@ -25,6 +25,22 @@ export const pt = {
         empty: 'Nenhum destino encontrado.',
     },
 
+    weather: {
+        defaultCity: 'Lisboa',
+        yourLocation: 'A tua localização',
+        goodDay: 'Um belo dia para sair.',
+        indoorDay: 'Bom dia para um museu.',
+        conditions: {
+            clear: 'Céu limpo',
+            partlyCloudy: 'Pouco nublado',
+            cloudy: 'Nublado',
+            fog: 'Nevoeiro',
+            rain: 'Chuva',
+            snow: 'Neve',
+            storm: 'Trovoada',
+        },
+    },
+
     auth: {
         email: 'Email',
         emailPlaceholder: 'email@exemplo.com',

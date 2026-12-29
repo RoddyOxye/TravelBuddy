@@ -9,6 +9,8 @@ import { styles } from '../styles/ExploreScreenStyles';
 import CategoryChip from '../components/CategoryChip';
 import DestinationCard from '../components/DestinationCard';
 import type { CategoryFilter } from '../hooks/useDestinations';
+import WeatherCard from '../components/WeatherCard';
+import { useWeather } from '../hooks/useWeather';
 
 // Os filtros pela ordem do mock-up ("Para ti" primeiro)
 const categoryFilters: CategoryFilter[] = ['all', 'cities', 'nature', 'culture'];
@@ -19,6 +21,7 @@ export default function HomeScreen() {
   const { user } = useAuth();
   const globalStyles= useGlobalStyles();
   const { destinations, loading, hasError, reload, search, setSearch, category, setCategory } = useDestinations();
+  const { weather, city, usingDefault } = useWeather();
 
   // Só o primeiro nome ("Ana Silva" -> "Ana")
   const firstName = user?.displayName?.split(' ')[0] || t.explore.defaultName;
@@ -83,6 +86,9 @@ export default function HomeScreen() {
               returnKeyType="search"
             />
           </View>
+          {weather && (
+            <WeatherCard weather={weather} city={city} usingDefault={usingDefault} />
+          )}
           <View style={globalStyles.section}>
             <Text style={globalStyles.sectionTitle}>{t.explore.discoverTitle}</Text>
             <ScrollView
