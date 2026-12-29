@@ -28,7 +28,7 @@ export default function SettingsScreen(){
 
   const [loaded, setLoaded] = useState(false);
   const { colors, mode, setMode } = useTheme();
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
   const navigation = useNavigation<RootNav>();
   const isDark = mode === 'dark';
   const { logout } = useAuth();
@@ -90,7 +90,7 @@ export default function SettingsScreen(){
   };
 
   const changeLanguage = () => {
-    Alert.alert('Idioma', 'Seleciona o idioma:', [
+    Alert.alert(t.settings.language, t.settings.selectLanguage, [
       {
         text: 'Português',
         onPress: () => setLanguage('pt'),
@@ -100,23 +100,19 @@ export default function SettingsScreen(){
         onPress: () => setLanguage('en'),
       },
       {
-        text: 'Cancelar',
+        text: t.settings.cancel,
         style: 'cancel',
       },
     ]);
   };
 
-const handleLogout = async () => {
+  const handleLogout = async () => {
     try {
-        await logout();
+      await logout();
     } catch {
-        Alert.alert(
-            language === 'pt'
-                ? 'Não foi possível terminar sessão.'
-                : 'Unable to sign out.'
-        );
+      Alert.alert(t.settings.logoutError);
     }
-};
+  };
 
   if (!loaded) {
     return (
@@ -162,7 +158,7 @@ const handleLogout = async () => {
               { color: colors.text },
             ]}
           >
-            Definições
+            {t.settings.title}
           </Text>
         </View>
 
@@ -172,7 +168,7 @@ const handleLogout = async () => {
             { color: colors.textSecondary },
           ]}
         >
-          A aventura, à tua medida.
+         {t.settings.subtitle}
         </Text>
 
         <Text
@@ -181,7 +177,7 @@ const handleLogout = async () => {
             { color: colors.primary },
           ]}
         >
-          APARÊNCIA
+          {t.settings.appearance}
         </Text>
 
         <View
@@ -202,7 +198,7 @@ const handleLogout = async () => {
                 { color: colors.text },
               ]}
             >
-              Tema
+              {t.settings.theme}
             </Text>
 
             <View style={[styles.themeSelector, { backgroundColor: colors.background }]}>
@@ -214,7 +210,7 @@ const handleLogout = async () => {
                 onPress={() => setMode('light')}
               >
                 <Text style={[styles.themeButtonText, { color: !isDark ? colors.primaryForeground : colors.textSecondary }]}>
-                  Claro
+                  {t.settings.light}
                 </Text>
               </Pressable>
 
@@ -226,7 +222,7 @@ const handleLogout = async () => {
                 onPress={() => setMode('dark')}
               >
                 <Text style={[styles.themeButtonText, { color: isDark ? colors.primaryForeground : colors.textSecondary }]}>
-                  Escuro
+                  {t.settings.dark}
                 </Text>
               </Pressable>
             </View>
@@ -238,7 +234,7 @@ const handleLogout = async () => {
             { color: colors.primary },
           ]}
         >
-          IDIOMA
+          {t.settings.languageSection}
         </Text>
 
         <Pressable
@@ -260,7 +256,7 @@ const handleLogout = async () => {
                 { color: colors.text },
               ]}
             >
-              Idioma
+              {t.settings.language}
             </Text>
 
             <Text
@@ -282,7 +278,7 @@ const handleLogout = async () => {
             { color: colors.primary },
           ]}
         >
-          NA VIAGEM
+          {t.settings.travel}
         </Text>
 
         <View
@@ -296,7 +292,7 @@ const handleLogout = async () => {
         >
           <SettingToggle
             icon="♧"
-            title="Notificações de proximidade"
+            title={t.settings.notifications}
             value={preferences.notifications}
             onChange={value =>
               updatePreference('notifications', value)
@@ -305,7 +301,7 @@ const handleLogout = async () => {
 
           <SettingToggle
             icon="⌖"
-            title="Localização durante a viagem"
+            title={t.settings.location}
             value={preferences.location}
             onChange={value =>
               updatePreference('location', value)
@@ -319,16 +315,13 @@ const handleLogout = async () => {
             { color: colors.primary },
           ]}
         >
-          CONTA
+          {t.settings.account}
         </Text>
 
         <Pressable
           style={styles.actionRow}
           onPress={() =>
-            Alert.alert(
-              'Em desenvolvimento',
-              'A alteração da palavra-passe será integrada com o Firebase.'
-            )
+            Alert.alert(t.settings.inDevelopment, t.settings.changePasswordInfo)
           }
         >
           <Text
@@ -337,7 +330,7 @@ const handleLogout = async () => {
               { color: colors.text },
             ]}
           >
-            ♙ Alterar palavra-passe
+            ♙ {t.settings.changePassword}
           </Text>
 
           <Text style={{ color: colors.textSecondary }}>
@@ -355,7 +348,7 @@ const handleLogout = async () => {
               { color: colors.primary },
             ]}
           >
-            ⇥ Terminar sessão
+            ⇥ {t.settings.logout}
           </Text>
         </Pressable>
 
@@ -367,7 +360,7 @@ const handleLogout = async () => {
                 { color: colors.primary },
               ]}
             >
-              DESENVOLVIMENTO
+              {t.settings.development}
             </Text>
 
             <Pressable
@@ -383,7 +376,7 @@ const handleLogout = async () => {
                   { color: colors.primary },
                 ]}
               >
-                🦊 Testar página de boas-vindas
+                🦊 {t.settings.testWelcome}
               </Text>
             </Pressable>
           </>

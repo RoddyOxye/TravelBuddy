@@ -15,6 +15,7 @@ export type AuthUser = {
     email: string | null;
     displayName: string | null;
     photoURL: string | null;
+    creationTime: string | null;
 };
 
 function getUserData(user: User): AuthUser {
@@ -22,7 +23,8 @@ function getUserData(user: User): AuthUser {
         uid: user.uid,
         email: user.email,
         displayName: user.displayName,
-        photoURL: user.photoURL
+        photoURL: user.photoURL,
+        creationTime: user.metadata.creationTime ?? null
     };
 }
 

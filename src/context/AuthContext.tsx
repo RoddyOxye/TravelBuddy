@@ -48,7 +48,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
 
     return (
-        <AuthContext.Provider value={{
+        <AuthContext value={{
+            // O Firebase autentica o utilizador antes de guardar o nome.
+            // Durante o registo, escondemos o utilizador para evitar
+            // avançar para a HomeScreen antes de terminar a atualização do perfil.
             user: registering ? null : user,
             loading,
             login: authService.login,
@@ -57,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             resetPassword: authService.resetPassword
         }}>
             {children}
-        </AuthContext.Provider>
+        </AuthContext>
     );
 }
 
