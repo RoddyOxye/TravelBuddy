@@ -15,6 +15,7 @@ export const pt = {
         discoverTitle: 'A tua próxima descoberta',
         categories: {
             all: 'Para ti',
+            favorites: 'Favoritos',
             cities: 'Cidades',
             nature: 'Natureza',
             culture: 'Cultura',
@@ -23,6 +24,7 @@ export const pt = {
         error: 'Não foi possível carregar os destinos.',
         retry: 'Tentar outra vez',
         empty: 'Nenhum destino encontrado.',
+        emptyFavorites: 'Ainda não tens favoritos. Toca no ♡ de um destino para o guardares.',
     },
 
     weather: {

@@ -17,6 +17,7 @@ export const en: Translations = {
         discoverTitle: 'Your next discovery',
         categories: {
             all: 'For you',
+            favorites: 'Favourites',
             cities: 'Cities',
             nature: 'Nature',
             culture: 'Culture',
@@ -25,6 +26,7 @@ export const en: Translations = {
         error: 'Unable to load destinations.',
         retry: 'Try again',
         empty: 'No destinations found.',
+        emptyFavorites: "You don't have favourites yet. Tap the ♡ on a destination to save it.",
     },
 
     weather: {

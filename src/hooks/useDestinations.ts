@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useFavorites } from '../context/FavoritesContext';
 import { getDestinations } from '../services/destinationService';
 import type { Category, Destination } from '../types/destination';
 
-export type CategoryFilter = 'all' | Category;
+export type CategoryFilter = 'all' | 'favorites' | Category;
 
 export function useDestinations(){
     const { language } = useLanguage();
+    const { favorites } = useFavorites();
 
     const [destinations, setDestinations] = useState<Destination[]>([]);
     const [loading, setLoading] = useState(true);
@@ -46,12 +48,17 @@ export function useDestinations(){
     const filteredDestinations = useMemo(() => {
         const query = search.trim().toLowerCase();
 
-        return destinations.filter(
-            destination =>
-            (category === 'all' || destination.category === category) &&
-            destination.name.toLowerCase().includes(query)
-        );
-    }, [destinations, search, category]);
+        return destinations.filter(destination => {
+            // "Para ti" mostra todos; "Favoritos" só os guardados; senão, a categoria
+            const matchesCategory =
+                category === 'all' ||
+                (category === 'favorites'
+                    ? favorites.includes(destination.id)
+                    : destination.category === category);
+
+            return matchesCategory && destination.name.toLowerCase().includes(query);
+        });
+    }, [destinations, search, category, favorites]);
 
     return { 
         destinations: filteredDestinations,

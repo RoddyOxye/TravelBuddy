@@ -15,8 +15,8 @@ import type { CategoryFilter } from '../hooks/useDestinations';
 import WeatherCard from '../components/WeatherCard';
 import { useWeather } from '../hooks/useWeather';
 
-// Os filtros pela ordem do mock-up ("Para ti" primeiro)
-const categoryFilters: CategoryFilter[] = ['all', 'cities', 'nature', 'culture'];
+// Os filtros pela ordem do mock-up ("Para ti" primeiro), mais os favoritos
+const categoryFilters: CategoryFilter[] = ['all', 'favorites', 'cities', 'nature', 'culture'];
 
 export default function HomeScreen() {
   const { colors } = useTheme();
@@ -59,7 +59,9 @@ export default function HomeScreen() {
               </Pressable>
             </>
           ) : (
-            <Text style={globalStyles.secondaryText}>{t.explore.empty}</Text>
+            <Text style={[globalStyles.secondaryText, { textAlign: 'center' }]}>
+              {category === 'favorites' ? t.explore.emptyFavorites : t.explore.empty}
+            </Text>
           )}
         </View>
       }
