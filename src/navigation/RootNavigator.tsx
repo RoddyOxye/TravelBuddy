@@ -11,6 +11,7 @@ import RegisterScreen from '../screens/RegisterScreen';
 import LoadingScreen from '../screens/LoadingScreen';
 import { WELCOME_STORAGE_KEY } from '../utils/storageKeys';
 import EditProfileScreen from '../screens/EditProfileScreen';
+import DestinationScreen from '../screens/DestinationScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -49,6 +50,7 @@ export default function RootNavigator() {
                     <Stack.Screen name="Shell" component={Shell} />
                     <Stack.Screen name="Settings" component={SettingsScreen} />
                     <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+                    <Stack.Screen name="Destination" component={DestinationScreen} />
 
                     {__DEV__ && (
                         <Stack.Screen name="Welcome">

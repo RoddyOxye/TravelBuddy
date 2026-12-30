@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { Image } from 'expo-image';
 import { useTheme } from '../context/ThemeContext';
 import { styles } from '../styles/ExploreScreenStyles';
@@ -7,14 +7,19 @@ import type { Destination } from '../types/destination';
 
 type Props = {
     destination: Destination;
+    onPress: (id: string) => void;
 };
 
 // Cartão de um destino na página inicial (foto, frase curta, nome e resumo)
-function DestinationCard({ destination }: Props) {
+function DestinationCard({ destination, onPress }: Props) {
     const { colors } = useTheme();
 
     return (
-        <View style={[styles.card, { backgroundColor: colors.surface }]}>
+        <Pressable
+            style={[styles.card, { backgroundColor: colors.surface }]}
+            onPress={() => onPress(destination.id)}
+            accessibilityRole="button"
+        >
             {destination.image ? (
                 <Image
                     source={{ uri: destination.image }}
@@ -41,7 +46,7 @@ function DestinationCard({ destination }: Props) {
                     {destination.description}
                 </Text>
             </View>
-        </View>
+        </Pressable>
     );
 }
 

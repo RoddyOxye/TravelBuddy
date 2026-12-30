@@ -1,3 +1,6 @@
+import { useCallback } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import type { RootNav } from '../navigation/types';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { useTheme } from '../context/ThemeContext';
 import { View, Text, Image, FlatList, TextInput, ScrollView, ActivityIndicator, Pressable } from 'react-native';
@@ -22,6 +25,13 @@ export default function HomeScreen() {
   const globalStyles= useGlobalStyles();
   const { destinations, loading, hasError, reload, search, setSearch, category, setCategory } = useDestinations();
   const { weather, city, usingDefault } = useWeather();
+  const navigation = useNavigation<RootNav>();
+
+  // useCallback: a mesma função entre renders, para o mesmo dos cartões funcionar
+  const openDestination = useCallback(
+    (id: string) => navigation.navigate('Destination', { id }),
+    [navigation]
+  );
 
   // Só o primeiro nome ("Ana Silva" -> "Ana")
   const firstName = user?.displayName?.split(' ')[0] || t.explore.defaultName;
@@ -33,7 +43,7 @@ export default function HomeScreen() {
       data={destinations}
       keyExtractor={item => item.id}
       keyboardShouldPersistTaps="handled"
-      renderItem={({ item }) => <DestinationCard destination={item} />}
+      renderItem={({ item }) => <DestinationCard destination={item} onPress={openDestination} />}
       ListEmptyComponent={
         <View style={styles.stateBox}>
           {loading ? (
