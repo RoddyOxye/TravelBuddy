@@ -7,6 +7,17 @@ export const pt = {
         profile: 'Perfil',
     },
 
+    common: {
+        comingSoon: 'Em construção',
+    },
+
+    welcome: {
+        title: 'O mundo é melhor com companhia!',
+        description: 'Planeia a viagem. Vive a aventura. Coleciona memórias, não separadores.',
+        start: 'Começar a explorar →',
+        footer: 'O teu próximo “vamos?” começa aqui.',
+    },
+
     explore: {
         eyebrow: 'Portugal, à tua espera',
         greeting: 'Onde vamos hoje',

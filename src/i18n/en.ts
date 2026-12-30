@@ -3,10 +3,21 @@ import type { Translations } from './pt';
 export const en: Translations = {
     tabs: {
         explore: 'Explore',
-        itinerary: 'Itinerary',
+        itinerary: 'Itineraries',
         map: 'Map',
         community: 'Community',
         profile: 'Profile',
+    },
+
+    common: {
+        comingSoon: 'Coming soon',
+    },
+
+    welcome: {
+        title: 'The world is better together!',
+        description: 'Plan the trip. Live the adventure. Collect memories, not tabs.',
+        start: 'Start exploring →',
+        footer: 'Your next “shall we?” starts here.',
     },
 
     explore: {

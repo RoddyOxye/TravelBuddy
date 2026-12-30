@@ -1,8 +1,10 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function CommunityScreen() {
     const { colors } = useTheme();
+    const { t } = useLanguage();
 
     return (
         <View style={[styles.container, { backgroundColor: colors.background }]}>

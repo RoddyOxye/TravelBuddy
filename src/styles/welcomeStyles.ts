@@ -4,18 +4,12 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 24,
-    backgroundColor: '#FFF9EF',
     justifyContent: 'center',
   },
 
   logo: {
     fontSize: 24,
     fontWeight: 'bold',
-  },
-
-  slogan: {
-    fontSize: 12,
-    marginTop: 10,
   },
 
   mascot: {
@@ -36,7 +30,6 @@ export const styles = StyleSheet.create({
   },
 
   button: {
-    backgroundColor: '#B9461B',
     padding: 16,
     borderRadius: 12,
     marginTop: 30,
@@ -44,7 +37,6 @@ export const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: '#FFFFFF',
     fontWeight: 'bold',
   },
 
