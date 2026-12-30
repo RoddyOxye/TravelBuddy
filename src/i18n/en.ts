@@ -50,6 +50,8 @@ export const en: Translations = {
         loading: 'Loading destination...',
         error: 'Unable to load this destination.',
         retry: 'Try again',
+        addFavorite: 'Add to favourites',
+        removeFavorite: 'Remove from favourites',
     },
 
     login: {

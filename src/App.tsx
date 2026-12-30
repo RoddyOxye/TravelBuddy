@@ -8,6 +8,7 @@ import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/
 import RootNavigator from './navigation/RootNavigator';
 import { LanguageProvider } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
+import { FavoritesProvider } from './context/FavoritesContext';
 
 function AppContent() {
   const { mode, colors } = useTheme();
@@ -52,7 +53,9 @@ export default function App() {
             <ThemeProvider>
                 <LanguageProvider>
                     <AuthProvider>
+                      <FavoritesProvider>
                         <AppContent />
+                      </FavoritesProvider>
                     </AuthProvider>
                 </LanguageProvider>
             </ThemeProvider>

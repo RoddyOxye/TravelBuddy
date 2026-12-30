@@ -48,6 +48,8 @@ export const pt = {
         loading: 'A carregar destino...',
         error: 'Não foi possível carregar este destino.',
         retry: 'Tentar outra vez',
+        addFavorite: 'Adicionar aos favoritos',
+        removeFavorite: 'Remover dos favoritos',
     },
 
     auth: {

@@ -13,6 +13,16 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    favoriteButton: {
+        position: 'absolute',
+        top: 16,
+        right: 16,
+        width: 48,
+        height: 48,
+        borderRadius: 24,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
     countryBadge: {
         position: 'absolute',
         bottom: 16,

@@ -9,6 +9,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { useDestination } from '../hooks/useDestination';
+import { useFavorites } from '../context/FavoritesContext';
 import { styles } from '../styles/DestinationScreenStyles';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Destination'>;
@@ -20,6 +21,8 @@ export default function DestinationScreen({ route, navigation }: Props) {
     const globalStyles = useGlobalStyles();
     const { destination, loading, hasError, reload } = useDestination(id);
     const weather = useWeatherAt(destination?.latitude ?? null, destination?.longitude ?? null);
+    const { isFavorite, toggleFavorite } = useFavorites();
+    const favorite = isFavorite(id);
 
     // A carregar
     if (loading) {
@@ -69,6 +72,22 @@ export default function DestinationScreen({ route, navigation }: Props) {
                     accessibilityLabel={t.destination.back}
                 >
                     <Ionicons name="chevron-back" size={24} color={colors.text} />
+                </Pressable>
+
+                <Pressable
+                    style={[styles.favoriteButton, { backgroundColor: colors.surface }]}
+                    onPress={() => toggleFavorite(id)}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: favorite }}
+                    accessibilityLabel={
+                        favorite ? t.destination.removeFavorite : t.destination.addFavorite
+                    }
+                >
+                    <Ionicons
+                        name={favorite ? 'heart' : 'heart-outline'}
+                        size={24}
+                        color={favorite ? colors.primary : colors.text}
+                    />
                 </Pressable>
 
                 <View style={[styles.countryBadge, { backgroundColor: colors.surface }]}>
