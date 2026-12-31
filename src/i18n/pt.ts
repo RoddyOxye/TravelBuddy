@@ -65,6 +65,20 @@ export const pt = {
         removeFavorite: 'Remover dos favoritos',
     },
 
+    map: {
+        gpsOn: 'GPS ativo',
+        gpsOff: 'Sem GPS',
+        compass: 'Bússola ativa',
+        directions: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'],
+        nextDiscovery: 'A tua próxima descoberta',
+        away: 'de distância',
+        viewDestination: 'Ver destino',
+        noLocation: 'Ativa a localização para veres o destino mais perto de ti.',
+        loading: 'A preparar o mapa...',
+        error: 'Não foi possível carregar os destinos.',
+        retry: 'Tentar outra vez',
+    },
+
     auth: {
         email: 'Email',
         emailPlaceholder: 'email@exemplo.com',

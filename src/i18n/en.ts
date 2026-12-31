@@ -67,6 +67,20 @@ export const en: Translations = {
         removeFavorite: 'Remove from favourites',
     },
 
+    map: {
+        gpsOn: 'GPS on',
+        gpsOff: 'No GPS',
+        compass: 'Compass on',
+        directions: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
+        nextDiscovery: 'Your next discovery',
+        away: 'away',
+        viewDestination: 'View destination',
+        noLocation: 'Turn on location to see the destination closest to you.',
+        loading: 'Preparing the map...',
+        error: 'Unable to load destinations.',
+        retry: 'Try again',
+    },
+
     login: {
         tab: 'Sign in',
         title: 'Good to see you again.',

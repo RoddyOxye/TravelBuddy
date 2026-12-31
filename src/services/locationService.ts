@@ -32,3 +32,12 @@ export async function getUserLocation(): Promise<UserLocation | null> {
         return null;
     }
 }
+
+// Avisa sempre que muda a direção para onde o telemóvel aponta (bússola), em graus
+export function watchHeading(onChange: (degrees: number) => void) {
+    return Location.watchHeadingAsync(heading => {
+        // trueHeading é -1 sem autorização de localização: usa o norte magnético
+        const degrees = heading.trueHeading >= 0 ? heading.trueHeading : heading.magHeading;
+        onChange(Math.round(degrees) % 360);
+    });
+}
