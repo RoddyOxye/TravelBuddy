@@ -34,7 +34,6 @@ export default function ProfileScreen() {
         ? new Date(user.creationTime).getUTCFullYear()
         : null;
 
-    // Medalhas ficam "—" até existirem os Desafios
     const stats = [
         { label: t.profile.trips, value: String(tripsCount) },
         { label: t.profile.places, value: String(placesCount) },

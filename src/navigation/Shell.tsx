@@ -29,7 +29,22 @@ export default function Shell() {
                 headerShown: false,
                 tabBarActiveTintColor: colors.primary,
                 tabBarInactiveTintColor: colors.textSecondary,
-                tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+                // Barra arredondada e afastada das margens, como no mock-up
+                tabBarStyle: {
+                    backgroundColor: colors.surface,
+                    borderTopWidth: 0,
+                    marginHorizontal: 16,
+                    marginBottom: 12,
+                    borderRadius: 28,
+                    elevation: 8, // sombra no Android
+                    shadowColor: colors.text, // sombra no iOS
+                    shadowOpacity: 0.08,
+                    shadowRadius: 12,
+                    shadowOffset: { width: 0, height: 4 },
+                },
+                // A tab ativa fica com um fundo arredondado
+                tabBarActiveBackgroundColor: colors.surfaceSecondary,
+                tabBarItemStyle: { borderRadius: 22, marginHorizontal: 4, marginVertical: 6 },
                 tabBarIcon: ({ color, size }) => (
                     <Ionicons name={icons[route.name]} size={size} color={color} />
                 ),

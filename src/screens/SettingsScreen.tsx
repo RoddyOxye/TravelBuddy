@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View, Text, ScrollView, Pressable, Alert, StatusBar } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { styles } from '../styles/SettingsScreenStyles';
 import { useTheme } from '../context/ThemeContext';
 import SettingToggle from '../components/SettingToggle';
@@ -8,77 +7,38 @@ import { useNavigation } from '@react-navigation/native';
 import type { RootNav } from '../navigation/types';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
+import { loadPreferences, savePreferences, DEFAULT_PREFERENCES } from '../services/preferencesService';
+import type { Preferences } from '../services/preferencesService';
 
-type Preferences = {
-  notifications: boolean;
-  location: boolean;
-};
-
-const defaultPreferences: Preferences = {
-  notifications: true,
-  location: true,
-};
-
-const STORAGE_KEY = 'travelbuddy_preferences';
-
+// Definições: aparência, língua, localização e conta
 export default function SettingsScreen(){
 
-  const [preferences, setPreferences] =
-    useState<Preferences>(defaultPreferences);
-
+  const [preferences, setPreferences] = useState<Preferences>(DEFAULT_PREFERENCES);
+  // Só depois de ler as preferências é que se pode gravar (senão gravava os valores por omissão)
   const [loaded, setLoaded] = useState(false);
   const { colors, mode, setMode } = useTheme();
   const { language, setLanguage, t } = useLanguage();
   const navigation = useNavigation<RootNav>();
   const isDark = mode === 'dark';
-  const { logout } = useAuth();
+  const { user, logout, resetPassword } = useAuth();
 
+  // Lê as preferências guardadas neste telemóvel
   useEffect(() => {
-    const loadPreferences = async () => {
-      try {
-        const saved = await AsyncStorage.getItem(STORAGE_KEY);
-
-        if (saved) {
-          const parsed = JSON.parse(saved);
-
-          setPreferences({
-            notifications:
-              typeof parsed.notifications === 'boolean'
-                ? parsed.notifications
-                : defaultPreferences.notifications,
-            location:
-              typeof parsed.location === 'boolean'
-                ? parsed.location
-                : defaultPreferences.location,
-          });
-        }
-      } catch (error) {
-        console.error('Erro ao carregar definições:', error);
-      } finally {
-        setLoaded(true);
-      }
-    };
-
-    loadPreferences();
+    loadPreferences()
+      .then(setPreferences)
+      .finally(() => setLoaded(true));
   }, []);
 
+  // Grava sempre que uma preferência muda
   useEffect(() => {
     if (!loaded) return;
 
-    const savePreferences = async () => {
-      try {
-        await AsyncStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(preferences)
-        );
-      } catch (error) {
-        console.error('Erro ao guardar definições:', error);
-      }
-    };
-
-    savePreferences();
+    savePreferences(preferences).catch(error =>
+      console.error('Erro ao guardar definições:', error)
+    );
   }, [preferences, loaded]);
 
+  // Muda uma preferência (as outras ficam iguais)
   const updatePreference = <K extends keyof Preferences>(
     key: K,
     value: Preferences[K]
@@ -89,6 +49,7 @@ export default function SettingsScreen(){
     }));
   };
 
+  // Escolher a língua: os nomes aparecem na própria língua
   const changeLanguage = () => {
     Alert.alert(t.settings.language, t.settings.selectLanguage, [
       {
@@ -106,6 +67,24 @@ export default function SettingsScreen(){
     ]);
   };
 
+  // Envia um email do Firebase para a pessoa escolher uma palavra-passe nova
+  const handleChangePassword = () => {
+    const email = user?.email;
+    if (!email) return;
+
+    Alert.alert(t.settings.changePassword, `${t.settings.changePasswordConfirm} ${email}`, [
+      { text: t.settings.cancel, style: 'cancel' },
+      {
+        text: t.settings.send,
+        onPress: () => {
+          resetPassword(email)
+            .then(() => Alert.alert(t.settings.changePasswordSent))
+            .catch(() => Alert.alert(t.settings.changePasswordError));
+        },
+      },
+    ]);
+  };
+
   const handleLogout = async () => {
     try {
       await logout();
@@ -114,6 +93,7 @@ export default function SettingsScreen(){
     }
   };
 
+  // Enquanto as preferências não chegam, mostra só o fundo
   if (!loaded) {
     return (
       <View
@@ -140,6 +120,7 @@ export default function SettingsScreen(){
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
+        {/* Voltar e título */}
         <View style={styles.header}>
           <Pressable onPress={() => navigation.goBack()}>
             <Text
@@ -171,6 +152,7 @@ export default function SettingsScreen(){
          {t.settings.subtitle}
         </Text>
 
+        {/* Aparência: modo escuro */}
         <Text
           style={[
             styles.sectionTitle,
@@ -228,6 +210,7 @@ export default function SettingsScreen(){
             </View>
           </View>
         </View>
+        {/* Língua */}
         <Text
           style={[
             styles.sectionTitle,
@@ -272,6 +255,7 @@ export default function SettingsScreen(){
             </Text>
           </View>
         </Pressable>
+        {/* Na viagem: usar ou não a localização */}
         <Text
           style={[
             styles.sectionTitle,
@@ -291,15 +275,6 @@ export default function SettingsScreen(){
           ]}
         >
           <SettingToggle
-            icon="♧"
-            title={t.settings.notifications}
-            value={preferences.notifications}
-            onChange={value =>
-              updatePreference('notifications', value)
-            }
-          />
-
-          <SettingToggle
             icon="⌖"
             title={t.settings.location}
             value={preferences.location}
@@ -309,6 +284,7 @@ export default function SettingsScreen(){
           />
         </View>
 
+        {/* Conta: palavra-passe e terminar sessão */}
         <Text
           style={[
             styles.sectionTitle,
@@ -320,9 +296,7 @@ export default function SettingsScreen(){
 
         <Pressable
           style={styles.actionRow}
-          onPress={() =>
-            Alert.alert(t.settings.inDevelopment, t.settings.changePasswordInfo)
-          }
+          onPress={handleChangePassword}
         >
           <Text
             style={[
@@ -352,6 +326,7 @@ export default function SettingsScreen(){
           </Text>
         </Pressable>
 
+        {/* Só em desenvolvimento: abrir as boas-vindas para testar */}
         {__DEV__ && (
           <>
             <Text
@@ -388,7 +363,7 @@ export default function SettingsScreen(){
             { color: colors.textSecondary },
           ]}
         >
-          TravelBuddy · 0.2
+          TravelBuddy · 1.0.0
         </Text>
       </ScrollView>
     </View>

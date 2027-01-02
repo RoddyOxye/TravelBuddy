@@ -1,4 +1,5 @@
 import * as Location from 'expo-location';
+import { loadPreferences } from './preferencesService';
 
 export type UserLocation = {
     latitude: number;
@@ -20,7 +21,11 @@ export async function getUserLocation(): Promise<UserLocation | null> {
         // O nome da cidade é um extra: se falhar, o tempo continua a funcionar
         let city: string | null = null;
         try {
-            const [address] = await Location.reverseGeocodeAsync({ latitude, longitude });
+            // A pessoa pode desligar a localização nas Definições
+            const { location: enabled } = await loadPreferences();
+            if (!enabled) return null;
+
+            const { granted } = await Location.requestForegroundPermissionsAsync();
             city = address?.city ?? address?.subregion ?? null;
         } catch {
             city = null;
