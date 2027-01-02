@@ -220,7 +220,7 @@ export const pt = {
         medals: 'Medalhas',
         achievements: 'Caderneta de conquistas',
         history: 'O teu passaporte de memórias',
-        statsPending: 'Estatísticas ainda indisponíveis.',
+        completedTrip: 'Viagem concluída',
         emptyAchievements: 'Ainda não existem conquistas registadas.',
         emptyHistory: 'Ainda não existem viagens registadas.',
         editProfile: 'Editar perfil',

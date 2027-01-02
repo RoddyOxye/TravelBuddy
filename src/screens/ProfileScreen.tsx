@@ -10,14 +10,17 @@ import { useGlobalStyles } from '../hooks/useGlobalStyles';
 import { styles } from '../styles/ProfileScreenStyles';
 import { useProfile } from '../hooks/useProfile';
 import { AVATARS } from '../constants/avatars';
+import { useTravelStats } from '../hooks/useTravelStats';
+import { formatLongDate } from '../utils/dates';
 
 export default function ProfileScreen() {
 
     const { user, avatarId } = useProfile();
     const { colors } = useTheme();
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const globalStyles = useGlobalStyles();
     const navigation = useNavigation<RootNav>();
+    const { completedTrips, tripsCount, placesCount } = useTravelStats();
 
     if (!user) return null;
 
@@ -25,10 +28,11 @@ export default function ProfileScreen() {
         ? new Date(user.creationTime).getUTCFullYear()
         : null;
 
+    // Medalhas ficam "—" até existirem os Desafios
     const stats = [
-        t.profile.trips,
-        t.profile.places,
-        t.profile.medals
+        { label: t.profile.trips, value: String(tripsCount) },
+        { label: t.profile.places, value: String(placesCount) },
+        { label: t.profile.medals, value: '—' },
     ];
 
     return (
@@ -100,13 +104,13 @@ export default function ProfileScreen() {
 
             {/* Estatísticas */}
             <View style={[globalStyles.card, styles.stats]}>
-                {stats.map(label => (
+                {stats.map(({label, value}) => (
                     <View key={label} style={styles.stat}>
                         <Text style={[
                             styles.statValue,
                             { color: colors.primary }
                         ]}>
-                            —
+                            {value}
                         </Text>
 
                         <Text style={[
@@ -118,10 +122,6 @@ export default function ProfileScreen() {
                     </View>
                 ))}
             </View>
-
-            <Text style={globalStyles.secondaryText}>
-                {t.profile.statsPending}
-            </Text>
 
             {/* Conquistas */}
             <View style={globalStyles.section}>
@@ -154,23 +154,37 @@ export default function ProfileScreen() {
                     {t.profile.history}
                 </Text>
 
-                <View style={[
-                    globalStyles.card,
-                    styles.emptyCard
-                ]}>
-                    <Ionicons
-                        name="airplane-outline"
-                        size={40}
-                        color={colors.primary}
-                    />
-
-                    <Text style={[
-                        globalStyles.secondaryText,
-                        { textAlign: 'center' }
-                    ]}>
+                {completedTrips.length === 0 ? (
+                <View style={[globalStyles.card, styles.emptyCard]}>
+                    <Ionicons name="airplane-outline" size={40} color={colors.primary} />
+                    <Text style={[globalStyles.secondaryText, { textAlign: 'center' }]}>
                         {t.profile.emptyHistory}
                     </Text>
                 </View>
+                ) : (
+                    completedTrips.map(({ trip, days }) => (
+                    <View key={trip.id} style={[globalStyles.card, styles.tripCard]}>
+                        <View style={[styles.tripIcon, { backgroundColor: colors.surfaceSecondary }]}>
+                            <Ionicons name="airplane-outline" size={28} color={colors.primary} />
+                        </View>
+ 
+                        <View style={styles.tripInfo}>
+                            <Text style={[styles.tripName, { color: colors.text }]}>
+                                {trip.destination}
+                            </Text>
+                            <Text style={globalStyles.secondaryText}>
+                                {formatLongDate(trip.startDate, language)} · {days}{' '}
+                                {days === 1 ? t.itinerary.day : t.itinerary.days}
+                            </Text>
+                            <View style={[styles.badge, { backgroundColor: colors.surfaceSecondary }]}>
+                                <Text style={[styles.badgeText, { color: colors.primary }]}>
+                                    {t.profile.completedTrip}
+                                </Text>
+                            </View>
+                        </View>
+                    </View>
+                    ))
+                )}
             </View>
         </ScrollView>
     );

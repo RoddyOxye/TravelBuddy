@@ -54,4 +54,37 @@ export const styles = StyleSheet.create({
         paddingVertical: 24,
         gap: 12,
     },
+    
+    // Cartão de uma viagem no passaporte de memórias
+    tripCard: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 14,
+    },
+    tripIcon: {
+        width: 64,
+        height: 64,
+        borderRadius: 18,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    tripInfo: {
+        flex: 1,
+        gap: 4,
+    },
+    tripName: {
+        fontSize: 20,
+        fontWeight: 'bold',
+    },
+    badge: {
+        alignSelf: 'flex-start',
+        borderRadius: 12,
+        paddingHorizontal: 10,
+        paddingVertical: 4,
+        marginTop: 4,
+    },
+    badgeText: {
+        fontSize: 12,
+        fontWeight: '600',
+    },
 });

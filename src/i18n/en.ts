@@ -222,7 +222,7 @@ export const en: Translations = {
         medals: 'Medals',
         achievements: 'Achievement collection',
         history: 'Your passport of memories',
-        statsPending: 'Statistics are not available yet.',
+        completedTrip: 'Trip completed',
         emptyAchievements: 'No achievements recorded yet.',
         emptyHistory: 'No trips recorded yet.',
         editProfile: 'Edit profile',
