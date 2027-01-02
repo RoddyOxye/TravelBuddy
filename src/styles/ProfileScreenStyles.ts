@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: '600',
     },
-    // Cabeçalho da secção de conquistas ("Ver todas" à direita)
+        // Cabeçalho da secção de conquistas ("Ver todas" à direita)
     sectionHeader: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -113,6 +113,13 @@ export const styles = StyleSheet.create({
         width: 60,
         height: 60,
         borderRadius: 30,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    // Botão de partilhar uma viagem
+    shareButton: {
+        width: 44,
+        height: 44,
         alignItems: 'center',
         justifyContent: 'center',
     },

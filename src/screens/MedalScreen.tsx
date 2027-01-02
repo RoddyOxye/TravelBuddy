@@ -5,6 +5,8 @@ import type { RootStackParamList } from '../navigation/types';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
+import { useCommunity } from '../hooks/useCommunity';
+import { medalPostId } from '../services/communityService';
 import { CHALLENGES } from '../constants/challenges';
 import { styles } from '../styles/ChallengeStyles';
 
@@ -16,11 +18,14 @@ export default function MedalScreen({ route, navigation }: Props) {
   const { colors } = useTheme();
   const { t } = useLanguage();
   const globalStyles = useGlobalStyles();
+  const { uid, isShared, confirmAndShare } = useCommunity();
 
   const challenge = CHALLENGES.find(item => item.id === challengeId);
-  if (!challenge) return null;
+  if (!challenge || !uid) return null;
 
   const total = challenge.places.length;
+  const postId = medalPostId(uid, challenge.id);
+  const shared = isShared(postId);
 
   return (
     <ScrollView
@@ -65,6 +70,31 @@ export default function MedalScreen({ route, navigation }: Props) {
           {total} / {total}
         </Text>
       </View>
+
+      {/* Partilhar na Comunidade (desativado depois de partilhar) */}
+      <Pressable
+        style={globalStyles.secondaryButton}
+        onPress={() =>
+          confirmAndShare(
+            postId,
+            { type: 'medal', challengeId: challenge.id },
+            t.community.shareMedalTitle
+          )
+        }
+        disabled={shared}
+        accessibilityRole="button"
+      >
+        <View style={styles.buttonContent}>
+          <Ionicons
+            name={shared ? 'checkmark-circle' : 'share-social-outline'}
+            size={20}
+            color={colors.primary}
+          />
+          <Text style={globalStyles.secondaryButtonText}>
+            {shared ? t.community.shared : t.community.share}
+          </Text>
+        </View>
+      </Pressable>
 
       {/* Ações */}
       <Pressable

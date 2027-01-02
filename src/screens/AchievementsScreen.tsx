@@ -6,6 +6,8 @@ import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useChallenges } from '../context/ChallengesContext';
 import { useGlobalStyles } from '../hooks/useGlobalStyles';
+import { useCommunity } from '../hooks/useCommunity';
+import { medalPostId } from '../services/communityService';
 import { CHALLENGES } from '../constants/challenges';
 import ProgressBar from '../components/ProgressBar';
 import { styles } from '../styles/ChallengeStyles';
@@ -18,6 +20,7 @@ export default function AchievementsScreen({ navigation }: Props) {
   const { t } = useLanguage();
   const globalStyles = useGlobalStyles();
   const { completedCount, progressOf } = useChallenges();
+  const { uid, isShared, confirmAndShare } = useCommunity();
 
   const earned = CHALLENGES.filter(challenge => progressOf(challenge).completed);
   const next = CHALLENGES.filter(challenge => !progressOf(challenge).completed);
@@ -68,16 +71,40 @@ export default function AchievementsScreen({ navigation }: Props) {
           </Text>
         ) : (
           <View style={styles.medalGrid}>
-            {earned.map(challenge => (
-              <View key={challenge.id} style={styles.medalItem}>
-                <View style={[styles.iconCircle, { backgroundColor: colors.surfaceSecondary }]}>
-                  <Ionicons name={challenge.icon} size={30} color={colors.primary} />
-                </View>
-                <Text style={[styles.medalItemText, { color: colors.text }]}>
-                  {t.challenges.items[challenge.id].title}
-                </Text>
-              </View>
-            ))}
+            {earned.map(challenge => {
+              // Tocar numa medalha partilha-a na Comunidade (se ainda não foi)
+              const postId = uid ? medalPostId(uid, challenge.id) : null;
+              const shared = postId !== null && isShared(postId);
+              return (
+                <Pressable
+                  key={challenge.id}
+                  style={styles.medalItem}
+                  onPress={() =>
+                    postId &&
+                    confirmAndShare(
+                      postId,
+                      { type: 'medal', challengeId: challenge.id },
+                      t.community.shareMedalTitle
+                    )
+                  }
+                  disabled={shared}
+                  accessibilityRole="button"
+                  accessibilityLabel={shared ? t.community.shared : t.community.share}
+                >
+                  <View style={[styles.iconCircle, { backgroundColor: colors.surfaceSecondary }]}>
+                    <Ionicons name={challenge.icon} size={30} color={colors.primary} />
+                  </View>
+                  <Text style={[styles.medalItemText, { color: colors.text }]}>
+                    {t.challenges.items[challenge.id].title}
+                  </Text>
+                  <Ionicons
+                    name={shared ? 'checkmark-circle' : 'share-social-outline'}
+                    size={16}
+                    color={colors.primary}
+                  />
+                </Pressable>
+              );
+            })}
           </View>
         )}
       </View>

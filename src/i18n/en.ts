@@ -284,6 +284,28 @@ export const en: Translations = {
         placesVisited: 'places visited',
         viewChallenges: 'View challenges',
     },
+    
+    community: {
+        eyebrow: 'Share the adventure',
+        title: 'Community',
+        subtitle: 'Medals and trips from fellow travellers.',
+        loading: 'Loading posts...',
+        error: 'Unable to load the community. Check your internet connection.',
+        empty: 'No posts yet. Share a medal or a trip!',
+        medalPost: 'unlocked the medal',
+        tripPost: 'completed a trip to',
+        share: 'Share with the community',
+        shared: 'Shared with the community',
+        shareError: 'Unable to share. Please try again.',
+        shareMedalTitle: 'Share this medal?',
+        shareTripTitle: 'Share this trip?',
+        shareMessage: 'It will appear in the Community with your name and mascot.',
+        confirmShare: 'Share',
+        deleteTitle: 'Delete post?',
+        deleteMessage: 'It will no longer appear in the Community.',
+        delete: 'Delete',
+        cancel: 'Cancel',
+    },
 
     profile: {
         title: 'Your profile',

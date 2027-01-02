@@ -282,6 +282,28 @@ export const pt = {
         placesVisited: 'locais visitados',
         viewChallenges: 'Ver desafios',
     },
+    
+    community: {
+        eyebrow: 'Partilha a aventura',
+        title: 'Comunidade',
+        subtitle: 'As medalhas e as viagens de quem anda por aí.',
+        loading: 'A carregar publicações...',
+        error: 'Não foi possível carregar a comunidade. Verifica a ligação à internet.',
+        empty: 'Ainda não há publicações. Partilha uma medalha ou uma viagem!',
+        medalPost: 'desbloqueou a medalha',
+        tripPost: 'concluiu uma viagem a',
+        share: 'Partilhar na comunidade',
+        shared: 'Partilhado na comunidade',
+        shareError: 'Não foi possível partilhar. Tenta outra vez.',
+        shareMedalTitle: 'Partilhar esta medalha?',
+        shareTripTitle: 'Partilhar esta viagem?',
+        shareMessage: 'Vai aparecer na Comunidade, com o teu nome e a tua mascote.',
+        confirmShare: 'Partilhar',
+        deleteTitle: 'Apagar publicação?',
+        deleteMessage: 'Deixa de aparecer na Comunidade.',
+        delete: 'Apagar',
+        cancel: 'Cancelar',
+    },
 
     profile: {
         title: 'O teu perfil',

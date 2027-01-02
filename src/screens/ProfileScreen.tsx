@@ -14,6 +14,8 @@ import { useTravelStats } from '../hooks/useTravelStats';
 import { formatLongDate } from '../utils/dates';
 import { useChallenges } from '../context/ChallengesContext';
 import { CHALLENGES } from '../constants/challenges';
+import { useCommunity } from '../hooks/useCommunity';
+import { tripPostId } from '../services/communityService';
 
 export default function ProfileScreen() {
 
@@ -24,6 +26,7 @@ export default function ProfileScreen() {
     const navigation = useNavigation<RootNav>();
     const { completedTrips, tripsCount, placesCount } = useTravelStats();
     const { completedCount, progressOf } = useChallenges();
+    const { isShared, confirmAndShare } = useCommunity();
 
     if (!user) return null;
 
@@ -194,28 +197,53 @@ export default function ProfileScreen() {
                     </Text>
                 </View>
                 ) : (
-                    completedTrips.map(({ trip, days }) => (
-                    <View key={trip.id} style={[globalStyles.card, styles.tripCard]}>
-                        <View style={[styles.tripIcon, { backgroundColor: colors.surfaceSecondary }]}>
-                            <Ionicons name="airplane-outline" size={28} color={colors.primary} />
-                        </View>
- 
-                        <View style={styles.tripInfo}>
-                            <Text style={[styles.tripName, { color: colors.text }]}>
-                                {trip.destination}
-                            </Text>
-                            <Text style={globalStyles.secondaryText}>
-                                {formatLongDate(trip.startDate, language)} · {days}{' '}
-                                {days === 1 ? t.itinerary.day : t.itinerary.days}
-                            </Text>
-                            <View style={[styles.badge, { backgroundColor: colors.surfaceSecondary }]}>
-                                <Text style={[styles.badgeText, { color: colors.primary }]}>
-                                    {t.profile.completedTrip}
-                                </Text>
+                    completedTrips.map(({ trip, days }) => {
+                        const postId = tripPostId(user.uid, trip.id);
+                        const shared = isShared(postId);
+                        return (
+                            <View key={trip.id} style={[globalStyles.card, styles.tripCard]}>
+                                <View style={[styles.tripIcon, { backgroundColor: colors.surfaceSecondary }]}>
+                                    <Ionicons name="airplane-outline" size={28} color={colors.primary} />
+                                </View>
+
+                                <View style={styles.tripInfo}>
+                                    <Text style={[styles.tripName, { color: colors.text }]}>
+                                        {trip.destination}
+                                    </Text>
+                                    <Text style={globalStyles.secondaryText}>
+                                        {formatLongDate(trip.startDate, language)} · {days}{' '}
+                                        {days === 1 ? t.itinerary.day : t.itinerary.days}
+                                    </Text>
+                                    <View style={[styles.badge, { backgroundColor: colors.surfaceSecondary }]}>
+                                        <Text style={[styles.badgeText, { color: colors.primary }]}>
+                                            {t.profile.completedTrip}
+                                        </Text>
+                                    </View>
+                                </View>
+
+                                {/* Partilhar a viagem na Comunidade (desativado depois de partilhar) */}
+                                <Pressable
+                                    style={styles.shareButton}
+                                    onPress={() =>
+                                        confirmAndShare(
+                                            postId,
+                                            { type: 'trip', destination: trip.destination.slice(0, 60), days },
+                                            t.community.shareTripTitle
+                                        )
+                                    }
+                                    disabled={shared}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={shared ? t.community.shared : t.community.share}
+                                >
+                                    <Ionicons
+                                        name={shared ? 'checkmark-circle' : 'share-social-outline'}
+                                        size={24}
+                                        color={colors.primary}
+                                    />
+                                </Pressable>
                             </View>
-                        </View>
-                    </View>
-                    ))
+                        );
+                    })
                 )}
             </View>
         </ScrollView>
