@@ -6,10 +6,13 @@ export type UserLocation = {
     longitude: number;
     city: string | null;
 };
-
 // Pede autorização e devolve a localização da pessoa, ou null se não for possível
 export async function getUserLocation(): Promise<UserLocation | null> {
     try {
+        // A pessoa pode desligar a localização nas Definições
+        const { location: enabled } = await loadPreferences();
+        if (!enabled) return null;
+
         const { granted } = await Location.requestForegroundPermissionsAsync();
         if(!granted) return null;
 
@@ -21,11 +24,7 @@ export async function getUserLocation(): Promise<UserLocation | null> {
         // O nome da cidade é um extra: se falhar, o tempo continua a funcionar
         let city: string | null = null;
         try {
-            // A pessoa pode desligar a localização nas Definições
-            const { location: enabled } = await loadPreferences();
-            if (!enabled) return null;
-
-            const { granted } = await Location.requestForegroundPermissionsAsync();
+            const [address] = await Location.reverseGeocodeAsync({ latitude, longitude });
             city = address?.city ?? address?.subregion ?? null;
         } catch {
             city = null;
