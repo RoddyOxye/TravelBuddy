@@ -1,5 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { tripsStorageKey } from '../utils/storageKeys';
+import { loadUserList, saveUserList } from './userDataService';
 import type { Trip } from '../types/trip';
 
 // Confirma os campos essenciais de uma viagem lida do armazenamento
@@ -18,19 +17,12 @@ function isTrip(value: unknown): value is Trip {
     );
 }
 
-// Lê as viagens guardadas; as estragadas são ignoradas
+// Lê as viagens da conta; as estragadas são ignoradas
 export async function loadTrips(uid: string): Promise<Trip[]> {
-    const saved = await AsyncStorage.getItem(tripsStorageKey(uid));
-    if (!saved) return [];
-
-    try {
-        const parsed: unknown = JSON.parse(saved);
-        return Array.isArray(parsed) ? parsed.filter(isTrip) : [];
-    } catch {
-        return [];
-    }
+  const items = await loadUserList(uid, 'trips');
+  return items.filter(isTrip);
 }
 
-export async function saveTrips(uid: string, trips: Trip[]) : Promise<void> {
-    await AsyncStorage.setItem(tripsStorageKey(uid), JSON.stringify(trips));
+export async function saveTrips(uid: string, trips: Trip[]): Promise<void> {
+  await saveUserList(uid, 'trips', trips);
 }

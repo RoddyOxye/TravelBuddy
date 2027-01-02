@@ -1,5 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { checkInsStorageKey } from '../utils/storageKeys';
+import { loadUserList, saveUserList } from './userDataService';
 import type { CheckIn } from '../types/challenge';
 
 // Confirma os campos de uma visita lida do armazenamento
@@ -14,19 +13,12 @@ function isCheckIn(value: unknown): value is CheckIn {
   );
 }
 
-// Lê as visitas guardadas; as estragadas são ignoradas
+// Lê as visitas da conta; as estragadas são ignoradas
 export async function loadCheckIns(uid: string): Promise<CheckIn[]> {
-  const saved = await AsyncStorage.getItem(checkInsStorageKey(uid));
-  if (!saved) return [];
-
-  try {
-    const parsed: unknown = JSON.parse(saved);
-    return Array.isArray(parsed) ? parsed.filter(isCheckIn) : [];
-  } catch {
-    return [];
-  }
+  const items = await loadUserList(uid, 'checkIns');
+  return items.filter(isCheckIn);
 }
 
 export async function saveCheckIns(uid: string, checkIns: CheckIn[]): Promise<void> {
-  await AsyncStorage.setItem(checkInsStorageKey(uid), JSON.stringify(checkIns));
+  await saveUserList(uid, 'checkIns', checkIns);
 }

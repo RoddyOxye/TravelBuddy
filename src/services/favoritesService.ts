@@ -1,21 +1,11 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { favoritesStorageKey } from '../utils/storageKeys';
+import { loadUserList, saveUserList } from './userDataService';
 
-// Lê os favoritos guardados; se não houver ou estiverem estragados, devolve []
+// Lê os favoritos da conta (só os ids que são texto)
 export async function loadFavorites(uid: string): Promise<string[]> {
-    const saved = await AsyncStorage.getItem(favoritesStorageKey(uid));
-    if (!saved) return [];
-
-    try {
-        const parsed: unknown = JSON.parse(saved);
-        const isList =
-            Array.isArray(parsed) && parsed.every(item => typeof item === 'string');
-        return isList ? parsed : [];
-    } catch {
-        return [];
-    }
+  const items = await loadUserList(uid, 'favorites');
+  return items.filter((item): item is string => typeof item === 'string');
 }
 
 export async function saveFavorites(uid: string, ids: string[]): Promise<void> {
-    await AsyncStorage.setItem(favoritesStorageKey(uid), JSON.stringify(ids));
+  await saveUserList(uid, 'favorites', ids);
 }
