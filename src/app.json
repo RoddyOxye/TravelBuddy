@@ -33,7 +33,8 @@
         {
           "locationWhenInUsePermission": "O TravelBuddy usa a tua localização para mostrar o tempo onde estás."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ]
   }
 }

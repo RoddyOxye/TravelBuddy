@@ -9,6 +9,7 @@ import RootNavigator from './navigation/RootNavigator';
 import { LanguageProvider } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
 import { FavoritesProvider } from './context/FavoritesContext';
+import { TripsProvider } from './context/TripsContext';
 
 function AppContent() {
   const { mode, colors } = useTheme();
@@ -54,7 +55,9 @@ export default function App() {
                 <LanguageProvider>
                     <AuthProvider>
                       <FavoritesProvider>
-                        <AppContent />
+                        <TripsProvider>
+                          <AppContent />
+                        </TripsProvider>
                       </FavoritesProvider>
                     </AuthProvider>
                 </LanguageProvider>

@@ -17,6 +17,8 @@ export type RootStackParamList = {
     Settings: undefined;
     EditProfile: undefined;
     Destination: { id: string };
+    CreateTrip: undefined;
+    ActivityForm: { tripId: string; date: string; activityId?: string };
 };
 
 export type RootNav = NativeStackNavigationProp<RootStackParamList>;
