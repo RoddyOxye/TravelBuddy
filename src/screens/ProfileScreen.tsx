@@ -12,6 +12,8 @@ import { useProfile } from '../hooks/useProfile';
 import { AVATARS } from '../constants/avatars';
 import { useTravelStats } from '../hooks/useTravelStats';
 import { formatLongDate } from '../utils/dates';
+import { useChallenges } from '../context/ChallengesContext';
+import { CHALLENGES } from '../constants/challenges';
 
 export default function ProfileScreen() {
 
@@ -21,6 +23,7 @@ export default function ProfileScreen() {
     const globalStyles = useGlobalStyles();
     const navigation = useNavigation<RootNav>();
     const { completedTrips, tripsCount, placesCount } = useTravelStats();
+    const { completedCount, progressOf } = useChallenges();
 
     if (!user) return null;
 
@@ -32,8 +35,11 @@ export default function ProfileScreen() {
     const stats = [
         { label: t.profile.trips, value: String(tripsCount) },
         { label: t.profile.places, value: String(placesCount) },
-        { label: t.profile.medals, value: '—' },
+        { label: t.profile.medals, value: String(completedCount) },
     ];
+
+    // Desafios concluídos = medalhas ganhas
+    const earnedMedals = CHALLENGES.filter(challenge => progressOf(challenge).completed);
 
     return (
         <ScrollView
@@ -122,29 +128,55 @@ export default function ProfileScreen() {
                     </View>
                 ))}
             </View>
-
-            {/* Conquistas */}
+            
+            {/* Conquistas: medalhas ganhas e atalhos para a caderneta e os desafios */}
             <View style={globalStyles.section}>
-                <Text style={globalStyles.sectionTitle}>
-                    {t.profile.achievements}
-                </Text>
-
-                <View style={[
-                    globalStyles.card,
-                    styles.emptyCard
-                ]}>
-                    <Ionicons
-                        name="medal-outline"
-                        size={40}
-                        color={colors.primary}
-                    />
-
-                    <Text style={[
-                        globalStyles.secondaryText,
-                        { textAlign: 'center' }
-                    ]}>
-                        {t.profile.emptyAchievements}
+                <View style={styles.sectionHeader}>
+                    <Text style={globalStyles.sectionTitle}>
+                        {t.profile.achievements}
                     </Text>
+                    <Pressable
+                        onPress={() => navigation.navigate('Achievements')}
+                        accessibilityRole="button"
+                    >
+                        <Text style={[styles.link, { color: colors.primary }]}>
+                            {t.profile.viewAll}
+                        </Text>
+                    </Pressable>
+                </View>
+
+                <View style={[globalStyles.card, styles.emptyCard]}>
+                    {earnedMedals.length === 0 ? (
+                        <>
+                            <Ionicons name="medal-outline" size={40} color={colors.primary} />
+                            <Text style={[globalStyles.secondaryText, { textAlign: 'center' }]}>
+                                {t.profile.emptyAchievements}
+                            </Text>
+                        </>
+                    ) : (
+                        <View style={styles.medalRow}>
+                            {earnedMedals.map(challenge => (
+                                <View key={challenge.id} style={styles.medal}>
+                                    <View style={[styles.medalIcon, { backgroundColor: colors.surfaceSecondary }]}>
+                                        <Ionicons name={challenge.icon} size={28} color={colors.primary} />
+                                    </View>
+                                    <Text style={[styles.statLabel, { color: colors.text }]}>
+                                        {t.challenges.items[challenge.id].title}
+                                    </Text>
+                                </View>
+                            ))}
+                        </View>
+                    )}
+
+                    <Pressable
+                        style={globalStyles.secondaryButton}
+                        onPress={() => navigation.navigate('Challenges')}
+                        accessibilityRole="button"
+                    >
+                        <Text style={globalStyles.secondaryButtonText}>
+                            {t.achievements.viewChallenges}
+                        </Text>
+                    </Pressable>
                 </View>
             </View>
 

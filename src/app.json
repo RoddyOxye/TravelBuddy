@@ -21,7 +21,14 @@
     },
     "plugins": [
       "expo-status-bar",
-      "expo-image",
+      "expo-image",      
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "O TravelBuddy usa a câmara para registar as visitas dos desafios.",
+          "microphonePermission": false
+        }
+      ],
       [
         "expo-splash-screen",
         {

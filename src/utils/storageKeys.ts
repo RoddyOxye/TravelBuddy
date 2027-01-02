@@ -5,3 +5,6 @@ export const favoritesStorageKey = (uid: string) => `travelbuddy_favorites_${uid
 
 // As viagens (roteiros) de cada conta
 export const tripsStorageKey = (uid: string) => `travelbuddy_trips_${uid}`;
+
+// As visitas (check-ins) dos desafios de cada conta
+export const checkInsStorageKey = (uid: string) => `travelbuddy_checkins_${uid}`;

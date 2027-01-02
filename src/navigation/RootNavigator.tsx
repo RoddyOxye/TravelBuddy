@@ -14,6 +14,11 @@ import EditProfileScreen from '../screens/EditProfileScreen';
 import DestinationScreen from '../screens/DestinationScreen';
 import CreateTripScreen from '../screens/CreateTripScreen';
 import ActivityFormScreen from '../screens/ActivityFormScreen';
+  import ChallengesScreen from '../screens/ChallengesScreen';
+import ChallengeDetailScreen from '../screens/ChallengeDetailScreen';
+import CheckInScreen from '../screens/CheckInScreen';
+import MedalScreen from '../screens/MedalScreen';
+import AchievementsScreen from '../screens/AchievementsScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -55,7 +60,11 @@ export default function RootNavigator() {
                     <Stack.Screen name="Destination" component={DestinationScreen} />
                     <Stack.Screen name="CreateTrip" component={CreateTripScreen} />
                     <Stack.Screen name="ActivityForm" component={ActivityFormScreen} />
-
+                    <Stack.Screen name="Challenges" component={ChallengesScreen} />
+                    <Stack.Screen name="ChallengeDetail" component={ChallengeDetailScreen} />
+                    <Stack.Screen name="CheckIn" component={CheckInScreen} />
+                    <Stack.Screen name="Medal" component={MedalScreen} />
+                    <Stack.Screen name="Achievements" component={AchievementsScreen} />
                     {__DEV__ && (
                         <Stack.Screen name="Welcome">
                             {({ navigation }) => (

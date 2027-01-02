@@ -10,6 +10,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
 import { FavoritesProvider } from './context/FavoritesContext';
 import { TripsProvider } from './context/TripsContext';
+import { ChallengesProvider } from './context/ChallengesContext';
 
 function AppContent() {
   const { mode, colors } = useTheme();
@@ -56,7 +57,9 @@ export default function App() {
                     <AuthProvider>
                       <FavoritesProvider>
                         <TripsProvider>
-                          <AppContent />
+                          <ChallengesProvider>
+                            <AppContent />
+                          </ChallengesProvider>
                         </TripsProvider>
                       </FavoritesProvider>
                     </AuthProvider>

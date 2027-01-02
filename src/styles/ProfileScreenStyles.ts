@@ -87,4 +87,33 @@ export const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: '600',
     },
+    // Cabeçalho da secção de conquistas ("Ver todas" à direita)
+    sectionHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    link: {
+        fontWeight: '700',
+        marginBottom: 12,
+    },
+    // Medalhas ganhas
+    medalRow: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        gap: 16,
+    },
+    medal: {
+        width: 90,
+        alignItems: 'center',
+        gap: 6,
+    },
+    medalIcon: {
+        width: 60,
+        height: 60,
+        borderRadius: 30,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 });
